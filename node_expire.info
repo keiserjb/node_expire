@@ -4,6 +4,7 @@ core = 7.x
 package         = Workflow
 configure = admin/config/workflow/node_expire/settings
 dependencies[]  = rules
+dependencies[] = xautoload (>= 7.x-5.0)
 
 ; Tests.
 files[] = tests/node_expire.admin.test
