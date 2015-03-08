@@ -245,8 +245,9 @@ function node_expire_node_delete($node) {
   if (!$ntype = $ntypes[$node->type]) {
     return;
   }
-  module_load_include('nodeapi.inc', 'node_expire');
-  _node_expire_node_delete($ntype, $node);
+  // module_load_include('nodeapi.inc', 'node_expire');
+  // _node_expire_node_delete($ntype, $node);
+  DbHandler::deleteNodeExpire($node->nid);
 }
 
 /**
