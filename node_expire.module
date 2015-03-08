@@ -5,6 +5,8 @@
  * Set a timer into your content, allowing you to perform customized actions.
  */
 
+use Drupal\node_expire\Db\DbHandler;
+
 define('NODE_EXPIRE_FORMAT', 'Y-m-d');
 define('NODE_EXPIRE_FORMAT_JS', 'yy-mm-dd');
 // define('NODE_EXPIRE_COMMON_DEFAULT_DATE', '2038-01-01');
@@ -32,7 +34,8 @@ function node_expire_cron() {
   // $nids = array();
   foreach ($result as $record) {
     // $nids[] = $record->nid;
-    node_expire_set_expired($record->nid);
+    // node_expire_set_expired($record->nid);
+    DbHandler::setExpired($record->nid);
     $node = node_load($record->nid);
     rules_invoke_event('node_expired', $node);
   }
