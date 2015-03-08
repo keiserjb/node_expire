@@ -4,6 +4,7 @@
  * @file
  * Node API integration.
  */
+use Drupal\node_expire\Config\ConfigHandler;
 
 /**
  * Implements hook_node_load().
@@ -66,7 +67,8 @@ function _node_expire_node_prepare(&$ntype, $node) {
  * Implements hook_node_validate().
  */
 function _node_expire_node_validate(&$ntype, $node) {
-  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+//  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+  $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
   if ($handle_content_expiry != 0) {
     if (!isset($ntype['enabled']) || !$ntype['enabled']) {
       return;
@@ -97,7 +99,8 @@ function _node_expire_node_validate(&$ntype, $node) {
  * Implements hook_node_update() and hook_node_insert().
  */
 function _node_expire_node_update_insert(&$ntype, $node) {
-  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+//  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+  $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
   if ($handle_content_expiry == 0) {
     // Old (legacy) style of processing.
     // Has the expiration been removed, or does it exist?
