@@ -197,13 +197,6 @@ function _node_expire_node_update_insert(&$ntype, $node) {
  */
 function _node_expire_write_record($node_expire, $nid) {
   // Check, is it insert or update.
-  /*
-  $cnt = db_query(
-    'SELECT count(nid)
-     FROM {node_expire} ne
-     WHERE ne.nid = :nid',
-    array(':nid' => $nid))->fetchField();
-  */
   $cnt = DbHandler::getNodeExpireCountByNid($nid);
 
   // Write the record.
