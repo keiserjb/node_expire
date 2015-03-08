@@ -34,7 +34,6 @@ function node_expire_cron() {
   // $nids = array();
   foreach ($result as $record) {
     // $nids[] = $record->nid;
-    // node_expire_set_expired($record->nid);
     DbHandler::setExpired($record->nid);
     $node = node_load($record->nid);
     rules_invoke_event('node_expired', $node);
@@ -245,8 +244,6 @@ function node_expire_node_delete($node) {
   if (!$ntype = $ntypes[$node->type]) {
     return;
   }
-  // module_load_include('nodeapi.inc', 'node_expire');
-  // _node_expire_node_delete($ntype, $node);
   DbHandler::deleteNodeExpire($node->nid);
 }
 
@@ -274,27 +271,6 @@ function node_expire_views_api() {
     'api' => 2,
     'path' => drupal_get_path('module', 'node_expire'),
   );
-}
-
-/**
- * Sets expired values.
- *
- * @param int $nid
- *   Node ID that should set the expired flag.
- */
-function node_expire_set_expired($nid) {
-  db_update('node_expire')
-    ->fields(
-      array(
-        'expired' => 1,
-        'lastnotify' => REQUEST_TIME,
-      )
-    )
-    ->condition('nid', $nid)
-    ->condition(db_or()
-      ->condition('lastnotify', 0)
-      ->condition('expired', 1, '!='))
-    ->execute();
 }
 
 /**

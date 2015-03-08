@@ -6,6 +6,7 @@
  */
 
 use Drupal\node_expire\Config\ConfigHandler;
+use Drupal\node_expire\Db\DbHandler;
 
 /**
  * Implements hook_node_load().
@@ -196,11 +197,14 @@ function _node_expire_node_update_insert(&$ntype, $node) {
  */
 function _node_expire_write_record($node_expire, $nid) {
   // Check, is it insert or update.
+  /*
   $cnt = db_query(
     'SELECT count(nid)
      FROM {node_expire} ne
      WHERE ne.nid = :nid',
     array(':nid' => $nid))->fetchField();
+  */
+  $cnt = DbHandler::getNodeExpireCountByNid($nid);
 
   // Write the record.
   if ($cnt == 0) {
@@ -212,16 +216,6 @@ function _node_expire_write_record($node_expire, $nid) {
     drupal_write_record('node_expire', $node_expire, 'nid');
   }
 }
-
-/**
- * Implements hook_node_delete().
- */
-function _node_expire_node_delete(&$ntype, $node) {
-  db_delete('node_expire')
-    ->condition('nid', $node->nid)
-    ->execute();
-}
-
 
 /**
  * Implements hook_form_alter().

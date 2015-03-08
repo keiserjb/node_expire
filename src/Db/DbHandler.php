@@ -13,7 +13,10 @@ namespace Drupal\node_expire\Db;
 class DbHandler {
 
   /**
-   * Sets node as expired by $nid..
+   * Sets node as expired by $nid.
+   *
+   * @param int $nid
+   *   Node ID that should set the expired flag.
    */
   public static function setExpired($nid) {
     db_update('node_expire')
@@ -39,6 +42,19 @@ class DbHandler {
     db_delete('node_expire')
       ->condition('nid', $nid)
       ->execute();
+  }
+
+  /**
+   * Returns count of node_expire record by $nid.
+   */
+  public static function getNodeExpireCountByNid($nid) {
+    $cnt = db_query(
+      'SELECT count(nid)
+     FROM {node_expire} ne
+     WHERE ne.nid = :nid',
+      array(':nid' => $nid))->fetchField();
+
+    return $cnt;
   }
 
 }
