@@ -4,6 +4,7 @@
  * @file
  * Administration page callbacks for the node_expire module.
  */
+use Drupal\node_expire\Config\ConfigHandler;
 
 /**
  * Administrative settings.
@@ -57,7 +58,8 @@ function node_expire_admin_settings() {
   $form['date_entry_elements']['node_expire_date_entry_elements'] = array(
     '#type'          => 'radios',
     '#title'         => t('Enter date values using'),
-    '#default_value' => _node_expire_get_date_entry_elements(),
+//    '#default_value' => _node_expire_get_date_entry_elements(),
+    '#default_value' => ConfigHandler::getDateEntryElements(),
     '#options'       => array(
       0 => t('Text fields'),
       1 => t('Date popups'),

@@ -2,15 +2,42 @@
 
 /**
  * @file
- * HookHandler class.
+ * CommonHookHandler class.
  */
 
 namespace Drupal\node_expire\Hook;
+use Drupal\node_expire\Db\DbHandler;
 
 /**
- * HookHandler class.
+ * CommonHookHandler class.
  */
-class HookHandler {
+class CommonHookHandler {
+
+  /**
+   * Implements hook_cron().
+   */
+  public static function hookCron() {
+    $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+    if ($handle_content_expiry != 2) {
+      $result = db_query('SELECT n.nid FROM {node} n
+      JOIN {node_expire} ne ON n.nid = ne.nid
+      WHERE ne.expire <= :ne_expire',
+        array(':ne_expire' => REQUEST_TIME));
+    }
+    else {
+      $result = db_query('SELECT n.nid FROM {node} n
+      JOIN {node_expire} ne ON n.nid = ne.nid
+      WHERE ne.expire <= :ne_expire AND ne.expired = 0',
+        array(':ne_expire' => REQUEST_TIME));
+    }
+    // $nids = array();
+    foreach ($result as $record) {
+      // $nids[] = $record->nid;
+      DbHandler::setExpired($record->nid);
+      $node = node_load($record->nid);
+      rules_invoke_event('node_expired', $node);
+    }
+  }
 
   /**
    * Implements hook_menu().

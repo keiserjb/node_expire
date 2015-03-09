@@ -7,6 +7,7 @@
 
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Db\DbHandler;
+use Drupal\node_expire\Expire\Utils;
 
 /**
  * Implements hook_node_load().
@@ -210,108 +211,109 @@ function _node_expire_write_record($node_expire, $nid) {
   }
 }
 
-/**
- * Implements hook_form_alter().
- *
- * Adds expiration options to the node entry forms
- */
-function _node_expire_form_alter_nodeform(&$ntype, &$form, &$form_state, $form_id) {
-  // Check if the Node expire feature is enabled for the node type.
-  $node = isset($form['#node']) ? $form['#node'] : NULL;
-
-  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
-  if ($handle_content_expiry != 0) {
-    if (empty($ntype['enabled'])) {
-      return;
-    }
-    // Replace not set to default string.
-    if (!isset($node->expire)) {
-      // $ntype = isset($ntypes[$node->type]) ? $ntypes[$node->type] : NULL;
-      $node->expire = _node_expire_date_db_to_str('', $ntype);
-    }
-  }
-  else {
-    // Replace not set to empty string.
-    if (!isset($node->expire)) {
-      $node->expire = '';
-    }
-    // Convert the timestamp into a human readable date - legacy branch.
-    if (is_numeric($node->expire)) {
-      $node->expire = format_date($node->expire, 'custom', NODE_EXPIRE_FORMAT);
-    }
-  }
-
-  // This supports node to never expire.
-  if (empty($ntype['default']) && empty($node->expire)) {
-    $ntype['required'] = FALSE;
-  }
-  if (user_access('edit node expire')) {
-    if (_node_expire_get_date_entry_elements()) {
-      // Date popups.
-      $expire_field = array(
-        '#title' => t('Expiration date'),
-        '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
-          array(
-            '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
-          )
-        ),
-        '#type' => 'date_popup',
-        '#date_format' => NODE_EXPIRE_FORMAT,
-        '#required' => $ntype['required'],
-        '#default_value' => $node->expire,
-      );
-    }
-    else {
-      // Text fields.
-      $expire_field = array(
-        '#title' => t('Expiration date'),
-        '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
-          array(
-            '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
-          )
-        ),
-        '#type' => 'textfield',
-        '#maxlength' => 25,
-        '#required' => $ntype['required'],
-        '#default_value' => $node->expire,
-      );
-    }
-  }
-  else {
-    $expire_field = array(
-      '#type' => 'value',
-      '#value' => $node->expire,
-    );
-  }
-
-  // If we use hidden value, do not create fieldset.
-  if ($expire_field['#type'] == 'value') {
-    $form['options1'] = array();
-    $form['options1']['expire'] = &$expire_field;
-  }
-  // If the form doesn't have the publishing options we'll create our own.
-  elseif (!$form['options']['#access']) {
-    $form['options1'] = array(
-      '#type' => 'fieldset',
-      '#title' => t('Publishing options'),
-      '#collapsible' => TRUE,
-      '#collapsed' => FALSE,
-      '#weight' => 95,
-    );
-    $form['options1']['expire'] = &$expire_field;
-  }
-  else {
-    $form['options']['expire'] = &$expire_field;
-  }
-
-  if (isset($node->expired)) {
-    $form['node_expire'] = array(
-      '#type' => 'value',
-      '#value' => TRUE,
-    );
-  }
-}
-
+///**
+// * Implements hook_form_alter().
+// *
+// * Adds expiration options to the node entry forms
+// */
+//function _node_expire_form_alter_nodeform(&$ntype, &$form, &$form_state, $form_id) {
+//  // Check if the Node expire feature is enabled for the node type.
+//  $node = isset($form['#node']) ? $form['#node'] : NULL;
+//
+//  $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+//  if ($handle_content_expiry != 0) {
+//    if (empty($ntype['enabled'])) {
+//      return;
+//    }
+//    // Replace not set to default string.
+//    if (!isset($node->expire)) {
+//      // $ntype = isset($ntypes[$node->type]) ? $ntypes[$node->type] : NULL;
+//      $node->expire = _node_expire_date_db_to_str('', $ntype);
+//    }
+//  }
+//  else {
+//    // Replace not set to empty string.
+//    if (!isset($node->expire)) {
+//      $node->expire = '';
+//    }
+//    // Convert the timestamp into a human readable date - legacy branch.
+//    if (is_numeric($node->expire)) {
+//      $node->expire = format_date($node->expire, 'custom', NODE_EXPIRE_FORMAT);
+//    }
+//  }
+//
+//  // This supports node to never expire.
+//  if (empty($ntype['default']) && empty($node->expire)) {
+//    $ntype['required'] = FALSE;
+//  }
+//  if (user_access('edit node expire')) {
+////    if (_node_expire_get_date_entry_elements()) {
+//    if (ConfigHandler::getDateEntryElements()) {
+//      // Date popups.
+//      $expire_field = array(
+//        '#title' => t('Expiration date'),
+//        '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
+//          array(
+//            '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
+//          )
+//        ),
+//        '#type' => 'date_popup',
+//        '#date_format' => NODE_EXPIRE_FORMAT,
+//        '#required' => $ntype['required'],
+//        '#default_value' => $node->expire,
+//      );
+//    }
+//    else {
+//      // Text fields.
+//      $expire_field = array(
+//        '#title' => t('Expiration date'),
+//        '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
+//          array(
+//            '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
+//          )
+//        ),
+//        '#type' => 'textfield',
+//        '#maxlength' => 25,
+//        '#required' => $ntype['required'],
+//        '#default_value' => $node->expire,
+//      );
+//    }
+//  }
+//  else {
+//    $expire_field = array(
+//      '#type' => 'value',
+//      '#value' => $node->expire,
+//    );
+//  }
+//
+//  // If we use hidden value, do not create fieldset.
+//  if ($expire_field['#type'] == 'value') {
+//    $form['options1'] = array();
+//    $form['options1']['expire'] = &$expire_field;
+//  }
+//  // If the form doesn't have the publishing options we'll create our own.
+//  elseif (!$form['options']['#access']) {
+//    $form['options1'] = array(
+//      '#type' => 'fieldset',
+//      '#title' => t('Publishing options'),
+//      '#collapsible' => TRUE,
+//      '#collapsed' => FALSE,
+//      '#weight' => 95,
+//    );
+//    $form['options1']['expire'] = &$expire_field;
+//  }
+//  else {
+//    $form['options']['expire'] = &$expire_field;
+//  }
+//
+//  if (isset($node->expired)) {
+//    $form['node_expire'] = array(
+//      '#type' => 'value',
+//      '#value' => TRUE,
+//    );
+//  }
+//}
+//
 /**
  * Convert date string to timestamp int.
  *
@@ -366,7 +368,8 @@ function _node_expire_date_str_to_db($date_in, $ntype) {
 function _node_expire_date_db_to_str($date_in, $ntype) {
   $date_inner = $date_in;
   if ((empty($date_inner)) ||
-    (!(_node_expire_is_valid_time_stamp($date_inner)))) {
+//    (!(_node_expire_is_valid_time_stamp($date_inner)))) {
+    (!(Utils::isValidTimeStamp($date_inner)))) {
     if (isset($ntype) &&
       !empty($ntype->default) &&
       (strtotime($ntype->default))) {
@@ -383,13 +386,4 @@ function _node_expire_date_db_to_str($date_in, $ntype) {
     $date_out = date(NODE_EXPIRE_FORMAT, $date_inner);
   }
   return $date_out;
-}
-
-/**
- * Checks timestamp to be valid.
- */
-function _node_expire_is_valid_time_stamp($timestamp) {
-  return ((string) (int) $timestamp === $timestamp)
-    && ($timestamp <= PHP_INT_MAX)
-    && ($timestamp >= ~PHP_INT_MAX);
 }

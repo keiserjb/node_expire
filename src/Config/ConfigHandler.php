@@ -34,4 +34,28 @@ class ConfigHandler {
     return TRUE;
   }
 
+  /**
+   * Gets condition for date entry elements.
+   *
+   * This depends on value of variable node_expire_date_entry_elements
+   * and also is date_popup module of date module installed or not.
+   *
+   * @return int
+   *   0 - use text fields
+   *   1 - use date popups
+   */
+  public static function getDateEntryElements() {
+    // No date_popup module.
+    if (!module_exists('date_popup')) {
+      return 0;
+    }
+
+    // Legacy mode.
+    if (variable_get('node_expire_handle_content_expiry', 2) == 0) {
+      return 0;
+    }
+
+    return variable_get('node_expire_date_entry_elements', 0);
+  }
+
 }
