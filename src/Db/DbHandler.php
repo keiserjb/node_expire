@@ -57,4 +57,22 @@ class DbHandler {
     return $cnt;
   }
 
+  /**
+   * Writes node_expire record.
+   */
+  public static function writeRecord($node_expire, $nid) {
+    // Check, is it insert or update.
+    $cnt = self::getNodeExpireCountByNid($nid);
+
+    // Write the record.
+    if ($cnt == 0) {
+      // Insert.
+      drupal_write_record('node_expire', $node_expire);
+    }
+    else {
+      // Update.
+      drupal_write_record('node_expire', $node_expire, 'nid');
+    }
+  }
+
 }
