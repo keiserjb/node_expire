@@ -6,9 +6,10 @@
  */
 
 use Drupal\node_expire\Db\DbHandler;
+use Drupal\node_expire\Hook\HookHandler;
 
 define('NODE_EXPIRE_FORMAT', 'Y-m-d');
-define('NODE_EXPIRE_FORMAT_JS', 'yy-mm-dd');
+// define('NODE_EXPIRE_FORMAT_JS', 'yy-mm-dd');
 // define('NODE_EXPIRE_COMMON_DEFAULT_DATE', '2038-01-01');
 // Will be placed to the "expire" field corresponding empty
 // ("never expire") strings. 2145934800 is 2038-01-01.
@@ -44,18 +45,7 @@ function node_expire_cron() {
  * Implements hook_menu().
  */
 function node_expire_menu() {
-  $items['admin/config/workflow/node_expire/settings'] = array(
-    'title' => 'Node Expire',
-    'description' => 'Configure node expire xettings.',
-    'page callback' => 'drupal_get_form',
-    'page arguments' => array('node_expire_admin_settings'),
-    'access arguments' => array('administer site configuration'),
-    'type' => MENU_NORMAL_ITEM,
-    'file' => 'node_expire.admin.inc',
-    'weight' => 2,
-  );
-
-  return $items;
+  return HookHandler::hookMenu();
 }
 
 /**
@@ -251,16 +241,7 @@ function node_expire_node_delete($node) {
  * Implements hook_permission().
  */
 function node_expire_permission() {
-  return array(
-    'administer node expire' => array(
-      'title' => t('Administer node expire'),
-      'description' => t('Administer node expire functionality.'),
-    ),
-    'edit node expire' => array(
-      'title' => t('Edit node expire'),
-      'description' => t('Edit node expiration dates.'),
-    ),
-  );
+  return HookHandler::hookPermission();
 }
 
 /**
