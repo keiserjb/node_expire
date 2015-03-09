@@ -16,6 +16,91 @@ class FormHookHandler {
   /**
    * Implements hook_form_alter().
    *
+   * Enable/Disable expiration feature on node types
+   */
+  public static function hookFormNodeTypeFormAlter(&$form, &$form_state) {
+    if (user_access('administer node expire')) {
+      $ntypes = variable_get('node_expire_ntypes', array());
+      $node_type  = $form['#node_type']->type;
+      $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+      if ($handle_content_expiry != 0) {
+        $form['workflow']['node_expire_enabled'] = array(
+          '#title' => t('Enable Node Expiry'),
+          '#description' => t('Allow nodes to expire after a certain amount of time.'),
+          '#type' => 'checkbox',
+          '#default_value' => empty($ntypes[$node_type]['enabled']) ? '' : $ntypes[$node_type]['enabled'],
+        );
+
+        // Visibility.
+        $states = array(
+          'visible' => array(
+            ':input[name="node_expire_enabled"]' => array('checked' => TRUE),
+          ),
+        );
+
+        $form['workflow']['node_expire_container'] = array(
+          '#type' => 'fieldset',
+          '#title' => t('Node Expire'),
+          '#collapsible' => FALSE,
+          '#collapsed' => FALSE,
+          '#states' => $states,
+        );
+
+        // Text fields.
+        $form['workflow']['node_expire_container']['node_expire'] = array(
+          '#title' => t('Default expiration date'),
+          '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
+          '#type' => 'textfield',
+          '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
+          '#states' => $states,
+        );
+        $form['workflow']['node_expire_container']['node_expire_max'] = array(
+          '#title' => t('Expiration date limit'),
+          '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
+          '#type' => 'textfield',
+          '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
+          '#states' => $states,
+        );
+
+        $form['workflow']['node_expire_container']['node_expire_required'] = array(
+          '#title' => t('Expiration date required'),
+          '#type' => 'checkbox',
+          '#default_value' => !empty($ntypes[$node_type]['required']),
+          '#states' => $states,
+        );
+      }
+      else {
+        $form['workflow']['node_expire'] = array(
+          '#title' => t('Default expiration date'),
+          '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this content type never expires.'),
+          '#type' => 'textfield',
+
+          '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
+        );
+        $form['workflow']['node_expire_max'] = array(
+          '#title' => t('Expiration date limit'),
+          '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
+          '#type' => 'textfield',
+
+          '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
+        );
+        $form['workflow']['node_expire_required'] = array(
+          '#title' => t('Expiration date required'),
+          '#type' => 'checkbox',
+          '#default_value' => !empty($ntypes[$node_type]['required']),
+        );
+      }
+      // Add special validate/submit functions.
+      // Referenced in the bottom of node_expire.module
+      // module_load_include('ntype.inc', 'node_expire');
+      $form['#validate'][]  = '_node_expire_form_node_type_form_alter_validate';
+      $form['#submit'][]    = '_node_expire_form_node_type_form_alter_submit';
+    }
+  }
+
+  /**
+   * Implements hook_form_alter().
+   *
    * Adds expiration options to the node entry forms
    */
   public static function hookFormAlter(&$form, &$form_state, $form_id) {
@@ -25,8 +110,7 @@ class FormHookHandler {
       ($ntypes = variable_get('node_expire_ntypes', array())) &&
       (isset($ntypes[$form['type']['#value']])) &&
       ($ntype = $ntypes[$form['type']['#value']])) {
-      module_load_include('nodeapi.inc', 'node_expire');
-      self::_node_expire_form_alter_nodeform($ntype, $form, $form_state, $form_id);
+      self::doFormAlter($ntype, $form, $form_state, $form_id);
     }
   }
 
@@ -35,7 +119,7 @@ class FormHookHandler {
    *
    * Adds expiration options to the node entry forms
    */
-  private static function _node_expire_form_alter_nodeform(&$ntype, &$form, &$form_state, $form_id) {
+  private static function doFormAlter(&$ntype, &$form, &$form_state, $form_id) {
     // Check if the Node expire feature is enabled for the node type.
     $node = isset($form['#node']) ? $form['#node'] : NULL;
 
