@@ -193,25 +193,6 @@ function _node_expire_node_update_insert(&$ntype, $node) {
   }
 }
 
-///**
-// * Writes node_expire record.
-// */
-//function _node_expire_write_record($node_expire, $nid) {
-//  // Check, is it insert or update.
-//  $cnt = DbHandler::getNodeExpireCountByNid($nid);
-//
-//  // Write the record.
-//  if ($cnt == 0) {
-//    // Insert.
-//    drupal_write_record('node_expire', $node_expire);
-//  }
-//  else {
-//    // Update.
-//    drupal_write_record('node_expire', $node_expire, 'nid');
-//  }
-//}
-//
-
 /**
  * Convert date string to timestamp int.
  *

@@ -1,9 +1,8 @@
 <?php
+
 /**
- * Created by PhpStorm.
- * User: root
- * Date: 09/03/15
- * Time: 4:23 PM
+ * @file
+ * FormHookHandler class.
  */
 
 namespace Drupal\node_expire\Hook;
@@ -11,6 +10,11 @@ namespace Drupal\node_expire\Hook;
 
 use Drupal\node_expire\Config\ConfigHandler;
 
+
+/**
+ * @file
+ * FormHookHandler class.
+ */
 class FormHookHandler {
 
   /**
