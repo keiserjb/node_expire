@@ -7,6 +7,7 @@
 
 namespace Drupal\node_expire\Hook;
 use Drupal\node_expire\Db\DbHandler;
+use Drupal\node_expire\Expire\Utils;
 
 /**
  * NodeHookHandler class.
@@ -69,7 +70,7 @@ class NodeHookHandler {
         }
         else {
           $ntype = isset($ntypes[$record->type]) ? $ntypes[$record->type] : NULL;
-          $nodes[$record->nid]->expire = _node_expire_date_db_to_str($record->expire, $ntype);
+          $nodes[$record->nid]->expire = Utils::dateDbToStr($record->expire, $ntype);
         }
         $nodes[$record->nid]->expired = $record->expired;
         $nodes[$record->nid]->lastnotify = $record->lastnotify;
