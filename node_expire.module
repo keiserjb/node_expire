@@ -8,6 +8,7 @@
 use Drupal\node_expire\Db\DbHandler;
 use Drupal\node_expire\Hook\CommonHookHandler;
 use Drupal\node_expire\Hook\FormHookHandler;
+use Drupal\node_expire\Hook\NodeHookHandler;
 
 define('NODE_EXPIRE_FORMAT', 'Y-m-d');
 // define('NODE_EXPIRE_FORMAT_JS', 'yy-mm-dd');
@@ -52,25 +53,14 @@ function node_expire_form_node_type_form_alter(&$form, &$form_state) {
  * Implements hook_node_load().
  */
 function node_expire_node_load($nodes, $types) {
-  module_load_include('nodeapi.inc', 'node_expire');
-  // _node_expire_node_load($ntypes, $nodes, $types);
-  _node_expire_node_load($nodes, $types);
+  NodeHookHandler::hookNodeLoad($nodes, $types);
 }
 
 /**
  * Implements hook_node_prepare().
  */
 function node_expire_node_prepare($node) {
-  // Only deal with node types that have the Node expire feature enabled.
-  $ntypes = variable_get('node_expire_ntypes', array());
-  if (!isset($ntypes[$node->type])) {
-    return;
-  }
-  if (!$ntype = $ntypes[$node->type]) {
-    return;
-  }
-  module_load_include('nodeapi.inc', 'node_expire');
-  _node_expire_node_prepare($ntype, $node);
+  NodeHookHandler::hookNodePrepare($node);
 }
 
 /**
