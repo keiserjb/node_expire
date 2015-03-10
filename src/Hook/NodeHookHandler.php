@@ -6,6 +6,8 @@
  */
 
 namespace Drupal\node_expire\Hook;
+
+use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Db\DbHandler;
 use Drupal\node_expire\Expire\Utils;
 
@@ -34,6 +36,70 @@ class NodeHookHandler {
       return;
     }
     self::doNodePrepare($ntype, $node);
+  }
+
+
+  /**
+   * Implements hook_node_validate().
+   */
+  public static function hookNodeValidate($node) {
+    // Only deal with node types that have the Node expire feature enabled.
+    $ntypes = variable_get('node_expire_ntypes', array());
+    if (!isset($ntypes[$node->type])) {
+      return;
+    }
+    if (!$ntype = $ntypes[$node->type]) {
+      return;
+    }
+    module_load_include('nodeapi.inc', 'node_expire');
+    self::doNodeValidate($ntype, $node);
+  }
+
+  /**
+   * Implements hook_nodeapi_update().
+   */
+  public static function hookNodeUpdate($node) {
+    // Only deal with node types that have the Node expire feature enabled.
+    $ntypes = variable_get('node_expire_ntypes', array());
+    if (!isset($ntypes[$node->type])) {
+      return;
+    }
+    if (!$ntype = $ntypes[$node->type]) {
+      return;
+    }
+    module_load_include('nodeapi.inc', 'node_expire');
+    self::doNodeUpdateInsert($ntype, $node);
+  }
+
+  /**
+   * Implements hook_nodeapi_insert().
+   */
+  public static function hookNodeInsert($node) {
+    // Only deal with node types that have the Node expire feature enabled.
+    $ntypes = variable_get('node_expire_ntypes', array());
+    if (!isset($ntypes[$node->type])) {
+      return;
+    }
+    if (!$ntype = $ntypes[$node->type]) {
+      return;
+    }
+    module_load_include('nodeapi.inc', 'node_expire');
+    self::doNodeUpdateInsert($ntype, $node);
+  }
+
+  /**
+   * Implements hook_nodeapi_delete().
+   */
+  public static function hookNodeDelete($node) {
+    // Only deal with node types that have the Node expire feature enabled.
+    $ntypes = variable_get('node_expire_ntypes', array());
+    if (!isset($ntypes[$node->type])) {
+      return;
+    }
+    if (!$ntype = $ntypes[$node->type]) {
+      return;
+    }
+    DbHandler::deleteNodeExpire($node->nid);
   }
 
   /**
@@ -90,6 +156,135 @@ class NodeHookHandler {
     // to update nodes with default expiration.
     if (isset($node->expire) && !user_access('edit node expire')) {
       $node->expire = format_date(strtotime($ntype['default']), 'custom', NODE_EXPIRE_FORMAT);
+    }
+  }
+
+  /**
+   * Implements hook_node_validate().
+   */
+  // function _node_expire_node_validate(&$ntype, $node) {
+  private static function doNodeValidate(&$ntype, $node) {
+    $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
+    if ($handle_content_expiry != 0) {
+      if (!isset($ntype['enabled']) || !$ntype['enabled']) {
+        return;
+      }
+    }
+
+    // The only restriction we have is that the node can't expire in the past.
+    if ($node->expire == '') {
+      if (!empty($ntype['required']) && $ntype['default']) {
+        form_set_error('expire_date', t('You must choose an expiration date.'));
+      }
+    }
+    elseif (!$expire = strtotime($node->expire) or $expire <= 0) {
+      form_set_error('expire_date', t('You have to specify a valid expiration date.'));
+    }
+    elseif (variable_get('node_expire_past_date_allowed', 0) == 0 && $expire <= REQUEST_TIME) {
+      form_set_error('expire_date', t("You can't expire a node in the past!"));
+    }
+    elseif (!empty($ntype['max']) and $expire > strtotime($ntype['max'], $node->created)) {
+      form_set_error('expire_date', t('It must expire before %date.',
+        array(
+          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', NODE_EXPIRE_FORMAT),
+        )));
+    }
+  }
+
+  /**
+   * Implements hook_node_update() and hook_node_insert().
+   */
+  // function _node_expire_node_update_insert(&$ntype, $node) {
+  private static function doNodeUpdateInsert(&$ntype, $node) {
+    $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
+    if ($handle_content_expiry == 0) {
+      // Old (legacy) style of processing.
+      // Has the expiration been removed, or does it exist?
+      if (isset($node->expire)) {
+        db_delete('node_expire')
+          ->condition('nid', $node->nid)
+          ->execute();
+        // Should we create a new record?
+        if ($node->expire) {
+          if (strtotime($node->expire)) {
+            $node->expire = strtotime($node->expire);
+          }
+          $node->expired = FALSE;
+          drupal_write_record('node_expire', $node);
+        }
+      }
+    }
+    else {
+      if (!isset($ntype['enabled']) || !$ntype['enabled']) {
+        return;
+      }
+
+      // Create a proper $node_expire stdClass.
+      $node_expire = new \stdClass();
+      $node_expire->nid = $node->nid;
+
+      // For compatibility with Node Clone module.
+      // Set default $node->expire value if it is not set.
+      if (!isset($node->expire)) {
+        //_node_expire_node_prepare($ntype, $node);
+        self::doNodePrepare($ntype, $node);
+      }
+
+      // Expire.
+      $date_expire = Utils::dateStrToDb($node->expire, $ntype);
+      $node_expire->expire = $date_expire;
+
+      // Lastnotify.
+      if (isset($node->lastnotify)) {
+        $node_expire->lastnotify = $node->lastnotify;
+      }
+      else {
+        // Default value.
+        $node_expire->lastnotify = 0;
+      }
+
+      // Expired.
+      if (isset($node->expired)) {
+        $node_expire->new_record = 0;
+        $node_expire->expired = $node->expired;
+        if ($node_expire->expire >= NODE_EXPIRE_NO_EXPIRE) {
+          // No expiry for this node.
+          $node_expire->expired = 0;
+        }
+      }
+      elseif (isset($node->original->expired)) {
+        // For VBO (Views Bulk Operations) compatibility.
+        // With VBO it is necessary to get all Node expire information
+        // from $node->original instead of $node.
+        $node_expire->new_record = 0;
+        $node_expire->expired = $node->original->expired;
+        // Also get other Node expire values.
+        // Expire.
+        $date_expire = Utils::dateStrToDb($node->original->expire, $ntype);
+        $node_expire->expire = $date_expire;
+        // Lastnotify.
+        if (isset($node->original->lastnotify)) {
+          $node_expire->lastnotify = $node->original->lastnotify;
+        }
+        else {
+          // Default value.
+          $node_expire->lastnotify = 0;
+        }
+
+        if ($node_expire->expire >= NODE_EXPIRE_NO_EXPIRE) {
+          // No expiry for this node.
+          $node_expire->expired = 0;
+        }
+      }
+      else {
+        // No record in the database yet.
+        $node_expire->new_record = 1;
+        // Default value.
+        $node_expire->expired = 0;
+      }
+
+      // Write the record.
+      DbHandler::writeRecord($node_expire, $node->nid);
     }
   }
 

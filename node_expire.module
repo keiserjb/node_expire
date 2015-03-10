@@ -67,63 +67,28 @@ function node_expire_node_prepare($node) {
  * Implements hook_node_validate().
  */
 function node_expire_node_validate($node) {
-  // Only deal with node types that have the Node expire feature enabled.
-  $ntypes = variable_get('node_expire_ntypes', array());
-  if (!isset($ntypes[$node->type])) {
-    return;
-  }
-  if (!$ntype = $ntypes[$node->type]) {
-    return;
-  }
-  module_load_include('nodeapi.inc', 'node_expire');
-  _node_expire_node_validate($ntype, $node);
+  NodeHookHandler::hookNodeValidate($node);
 }
 
 /**
  * Implements hook_nodeapi_update().
  */
 function node_expire_node_update($node) {
-  // Only deal with node types that have the Node expire feature enabled.
-  $ntypes = variable_get('node_expire_ntypes', array());
-  if (!isset($ntypes[$node->type])) {
-    return;
-  }
-  if (!$ntype = $ntypes[$node->type]) {
-    return;
-  }
-  module_load_include('nodeapi.inc', 'node_expire');
-  _node_expire_node_update_insert($ntype, $node);
+  NodeHookHandler::hookNodeUpdate($node);
 }
 
 /**
- * Implements hook_nodeapi_insert().
+ * Implements hook_node_insert().
  */
 function node_expire_node_insert($node) {
-  // Only deal with node types that have the Node expire feature enabled.
-  $ntypes = variable_get('node_expire_ntypes', array());
-  if (!isset($ntypes[$node->type])) {
-    return;
-  }
-  if (!$ntype = $ntypes[$node->type]) {
-    return;
-  }
-  module_load_include('nodeapi.inc', 'node_expire');
-  _node_expire_node_update_insert($ntype, $node);
+  NodeHookHandler::hookNodeInsert($node);
 }
 
 /**
- * Implements hook_nodeapi_delete().
+ * Implements hook_node_delete().
  */
 function node_expire_node_delete($node) {
-  // Only deal with node types that have the Node expire feature enabled.
-  $ntypes = variable_get('node_expire_ntypes', array());
-  if (!isset($ntypes[$node->type])) {
-    return;
-  }
-  if (!$ntype = $ntypes[$node->type]) {
-    return;
-  }
-  DbHandler::deleteNodeExpire($node->nid);
+  NodeHookHandler::hookNodeDelete($node);
 }
 
 /**
