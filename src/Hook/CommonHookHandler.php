@@ -6,6 +6,7 @@
  */
 
 namespace Drupal\node_expire\Hook;
+
 use Drupal\node_expire\Db\DbHandler;
 
 /**
