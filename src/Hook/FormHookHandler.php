@@ -13,7 +13,6 @@ use Drupal\node_expire\Expire\Utils;
 
 
 /**
- * @file
  * FormHookHandler class.
  */
 class FormHookHandler {

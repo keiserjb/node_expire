@@ -60,4 +60,14 @@ class ViewsHookHandler {
     return $data;
   }
 
+  /**
+   * Implements hook_views_api().
+   */
+  public static function hookViewsApi() {
+    return array(
+      'api' => 2,
+      'path' => drupal_get_path('module', 'node_expire'),
+    );
+  }
+
 }
