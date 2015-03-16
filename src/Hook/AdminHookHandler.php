@@ -30,7 +30,7 @@ class AdminHookHandler {
     $form['handle_content_expiry']['node_expire_handle_content_expiry'] = array(
       '#type'          => 'radios',
       '#title'         => t('Handle content expiry'),
-      '#default_value' => variable_get('node_expire_handle_content_expiry', 2),
+      '#default_value' => ConfigHandler::getHandleContentExpiry(),
       '#options'       => array(
         0 => t('In legacy mode'),
         1 => t('Trigger "Content Expired" event every cron run when the node is expired'),
@@ -86,7 +86,7 @@ class AdminHookHandler {
     $form['past_date_allowed']['node_expire_past_date_allowed'] = array(
       '#type'          => 'checkbox',
       '#title'         => t('Allow expire date in the past'),
-      '#default_value' => variable_get('node_expire_past_date_allowed', 0),
+      '#default_value' => ConfigHandler::getPastDateAllowed(),
       '#description'   => t('Checking this box will allow to save nodes with expire date in the past. This is helpful during site development and testing.'),
     );
 

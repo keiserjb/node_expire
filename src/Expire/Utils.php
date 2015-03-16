@@ -69,7 +69,7 @@ class Utils {
     $date_inner = $date_in;
     if ((empty($date_inner)) ||
 //    (!(_node_expire_is_valid_time_stamp($date_inner)))) {
-      (!(Utils::isValidTimeStamp($date_inner)))) {
+      (!(self::isValidTimeStamp($date_inner)))) {
       if (isset($ntype) &&
         !empty($ntype->default) &&
         (strtotime($ntype->default))) {

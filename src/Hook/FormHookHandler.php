@@ -26,7 +26,7 @@ class FormHookHandler {
     if (user_access('administer node expire')) {
       $ntypes = variable_get('node_expire_ntypes', array());
       $node_type  = $form['#node_type']->type;
-      $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+      $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
       if ($handle_content_expiry != 0) {
         $form['workflow']['node_expire_enabled'] = array(
           '#title' => t('Enable Node Expiry'),
@@ -127,7 +127,7 @@ class FormHookHandler {
     // Check if the Node expire feature is enabled for the node type.
     $node = isset($form['#node']) ? $form['#node'] : NULL;
 
-    $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+    $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
       if (empty($ntype['enabled'])) {
         return;

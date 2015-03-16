@@ -7,6 +7,7 @@
 
 namespace Drupal\node_expire\Hook;
 
+use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Db\DbHandler;
 
 /**
@@ -18,7 +19,7 @@ class CommonHookHandler {
    * Implements hook_cron().
    */
   public static function hookCron() {
-    $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+    $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 2) {
       $result = db_query('SELECT n.nid FROM {node} n
       JOIN {node_expire} ne ON n.nid = ne.nid

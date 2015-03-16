@@ -121,7 +121,7 @@ class NodeHookHandler {
 
     // For nodes with node_expire enabled, fetch information from the database.
     if (!empty($node_expire_enabled)) {
-      $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+      $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
       $result = db_query(
         'SELECT n.nid, n.type, expire, expired, lastnotify
        FROM {node} n

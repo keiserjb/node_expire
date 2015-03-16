@@ -8,6 +8,8 @@
 namespace Drupal\node_expire\Hook;
 
 
+use Drupal\node_expire\Config\ConfigHandler;
+
 class FormHookHelper {
 
 
@@ -48,7 +50,7 @@ class FormHookHelper {
   public static function doFormNodeTypeFormAlterSubmit(&$form, &$form_state) {
     $ntypes = variable_get('node_expire_ntypes', array());
 
-    $handle_content_expiry = variable_get('node_expire_handle_content_expiry', 2);
+    $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
       $ntypes[$form_state['values']['type']]['enabled']   = $form_state['values']['node_expire_enabled'];
     }
