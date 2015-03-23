@@ -122,14 +122,7 @@ class NodeHookHandler {
     // For nodes with node_expire enabled, fetch information from the database.
     if (!empty($node_expire_enabled)) {
       $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
-      $result = db_query(
-        'SELECT n.nid, n.type, expire, expired, lastnotify
-       FROM {node} n
-         INNER JOIN {node_expire} ne
-           ON n.nid = ne.nid
-       WHERE n.nid
-         IN (:node_expire_enabled)',
-        array(':node_expire_enabled' => $node_expire_enabled));
+      $result = DbHandler::selectForNodeLoad($node_expire_enabled);
       foreach ($result as $record) {
         if ($handle_content_expiry == 0) {
           $nodes[$record->nid]->expire = $record->expire;
@@ -201,9 +194,7 @@ class NodeHookHandler {
       // Old (legacy) style of processing.
       // Has the expiration been removed, or does it exist?
       if (isset($node->expire)) {
-        db_delete('node_expire')
-          ->condition('nid', $node->nid)
-          ->execute();
+        DbHandler::deleteNodeExpire($node->nid);
         // Should we create a new record?
         if ($node->expire) {
           if (strtotime($node->expire)) {

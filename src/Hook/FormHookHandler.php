@@ -18,7 +18,7 @@ use Drupal\node_expire\Expire\Utils;
 class FormHookHandler {
 
   /**
-   * Implements hook_form_alter().
+   * Implements hook_form_node_type_form_alter().
    *
    * Enable/Disable expiration feature on node types
    */

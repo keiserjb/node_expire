@@ -50,8 +50,8 @@ class DbHandler {
   public static function getNodeExpireCountByNid($nid) {
     $cnt = db_query(
       'SELECT count(nid)
-     FROM {node_expire} ne
-     WHERE ne.nid = :nid',
+      FROM {node_expire} ne
+      WHERE ne.nid = :nid',
       array(':nid' => $nid))->fetchField();
 
     return $cnt;
@@ -73,6 +73,46 @@ class DbHandler {
       // Update.
       drupal_write_record('node_expire', $node_expire, 'nid');
     }
+  }
+
+  /**
+   * Returns expired node_expire records.
+   */
+  public static function selectExpired() {
+    $result = db_query('SELECT n.nid FROM {node} n
+      JOIN {node_expire} ne ON n.nid = ne.nid
+      WHERE ne.expire <= :ne_expire',
+      array(':ne_expire' => REQUEST_TIME));
+
+    return $result;
+  }
+
+  /**
+   * Returns expired node_expire records where expired flag is not set.
+   */
+  public static function selectExpiredNonFlagged() {
+    $result = db_query('SELECT n.nid FROM {node} n
+      JOIN {node_expire} ne ON n.nid = ne.nid
+      WHERE ne.expire <= :ne_expire AND ne.expired = 0',
+      array(':ne_expire' => REQUEST_TIME));
+
+    return $result;
+  }
+
+  /**
+   * Returns node_expire records for hook_node_load().
+   */
+  public static function selectForNodeLoad($node_expire_enabled) {
+    $result = db_query(
+      'SELECT n.nid, n.type, expire, expired, lastnotify
+       FROM {node} n
+         INNER JOIN {node_expire} ne
+           ON n.nid = ne.nid
+       WHERE n.nid
+         IN (:node_expire_enabled)',
+      array(':node_expire_enabled' => $node_expire_enabled));
+
+    return $result;
   }
 
 }

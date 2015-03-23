@@ -21,16 +21,10 @@ class CommonHookHandler {
   public static function hookCron() {
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 2) {
-      $result = db_query('SELECT n.nid FROM {node} n
-      JOIN {node_expire} ne ON n.nid = ne.nid
-      WHERE ne.expire <= :ne_expire',
-        array(':ne_expire' => REQUEST_TIME));
+      $result = DbHandler::selectExpired();
     }
     else {
-      $result = db_query('SELECT n.nid FROM {node} n
-      JOIN {node_expire} ne ON n.nid = ne.nid
-      WHERE ne.expire <= :ne_expire AND ne.expired = 0',
-        array(':ne_expire' => REQUEST_TIME));
+      $result = DbHandler::selectExpiredNonFlagged();
     }
     // $nids = array();
     foreach ($result as $record) {
