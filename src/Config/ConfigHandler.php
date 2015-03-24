@@ -58,7 +58,6 @@ class ConfigHandler {
     return variable_get('node_expire_date_entry_elements', 0);
   }
 
-
   /**
    * Returns PastDateAllowed configuration value.
    */
@@ -66,4 +65,13 @@ class ConfigHandler {
     $val = variable_get('node_expire_past_date_allowed', 0);
     return $val;
   }
+
+  /**
+   * Returns PastDateAllowed configuration value.
+   */
+  public static function getDateFormat() {
+    $val = variable_get('node_expire_date_format', 'Y-m-d');
+    return $val;
+  }
+
 }

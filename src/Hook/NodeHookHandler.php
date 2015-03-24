@@ -143,12 +143,12 @@ class NodeHookHandler {
   private static function doNodePrepare(&$ntype, $node) {
     // To prevent default value 1969-12-31 check also $ntypes['default'].
     if (!isset($node->expire) && $ntype['default']) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', NODE_EXPIRE_FORMAT);
+      $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
     }
     // This gives a way to users without edit exipration permission
     // to update nodes with default expiration.
     if (isset($node->expire) && !user_access('edit node expire')) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', NODE_EXPIRE_FORMAT);
+      $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
     }
   }
 
@@ -179,7 +179,7 @@ class NodeHookHandler {
     elseif (!empty($ntype['max']) and $expire > strtotime($ntype['max'], $node->created)) {
       form_set_error('expire_date', t('It must expire before %date.',
         array(
-          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', NODE_EXPIRE_FORMAT),
+          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', ConfigHandler::getDateFormat()),
         )));
     }
   }

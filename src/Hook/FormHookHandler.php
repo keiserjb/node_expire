@@ -45,7 +45,7 @@ class FormHookHandler {
         $form['workflow']['node_expire_container'] = array(
           '#type' => 'fieldset',
           '#title' => t('Node Expire'),
-          '#collapsible' => FALSE,
+          '#collapsible' => TRUE,
           '#collapsed' => FALSE,
           '#states' => $states,
         );
@@ -145,7 +145,8 @@ class FormHookHandler {
       }
       // Convert the timestamp into a human readable date - legacy branch.
       if (is_numeric($node->expire)) {
-        $node->expire = format_date($node->expire, 'custom', NODE_EXPIRE_FORMAT);
+        $node->expire = format_date($node->expire, 'custom',
+          ConfigHandler::getDateFormat());
       }
     }
 
@@ -157,26 +158,28 @@ class FormHookHandler {
 //    if (_node_expire_get_date_entry_elements()) {
       if (ConfigHandler::getDateEntryElements()) {
         // Date popups.
+        // TODO: Edit format description sting.
         $expire_field = array(
           '#title' => t('Expiration date'),
           '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
             array(
-              '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
+              '%time' => format_date(REQUEST_TIME, 'custom', ConfigHandler::getDateFormat()),
             )
           ),
           '#type' => 'date_popup',
-          '#date_format' => NODE_EXPIRE_FORMAT,
+          '#date_format' => ConfigHandler::getDateFormat(),
           '#required' => $ntype['required'],
           '#default_value' => $node->expire,
         );
       }
       else {
         // Text fields.
+        // TODO: Edit format description sting.
         $expire_field = array(
           '#title' => t('Expiration date'),
           '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
             array(
-              '%time' => format_date(REQUEST_TIME, 'custom', NODE_EXPIRE_FORMAT),
+              '%time' => format_date(REQUEST_TIME, 'custom', ConfigHandler::getDateFormat()),
             )
           ),
           '#type' => 'textfield',

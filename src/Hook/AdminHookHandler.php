@@ -77,6 +77,20 @@ class AdminHookHandler {
       '#states' => $states,
     );
 
+    $form['date_format'] = array(
+      '#type'  => 'fieldset',
+      '#title' => t('Format of expiry date'),
+      '#collapsible' => TRUE,
+      '#collapsed' => FALSE,
+    );
+    $form['date_format']['node_expire_date_format'] = array(
+      '#type' => 'textfield',
+      '#maxlength' => 25,
+      '#title'         => t('Format of expiry date'),
+      '#default_value' => ConfigHandler::getDateFormat(),
+      '#description'   => t('Format of expiry date.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
+    );
+
     $form['past_date_allowed'] = array(
       '#type'  => 'fieldset',
       '#title' => t('Expire date in the past'),

@@ -7,6 +7,8 @@
 
 namespace Drupal\node_expire\Expire;
 
+use Drupal\node_expire\Config\ConfigHandler;
+
 /**
  * Utils class.
  */
@@ -83,7 +85,7 @@ class Utils {
       $date_out = '';
     }
     else {
-      $date_out = date(NODE_EXPIRE_FORMAT, $date_inner);
+      $date_out = date(ConfigHandler::getDateFormat(), $date_inner);
     }
     return $date_out;
   }
