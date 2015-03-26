@@ -8,6 +8,7 @@
 namespace Drupal\node_expire\Expire;
 
 use Drupal\node_expire\Config\ConfigHandler;
+use Drupal\node_expire\Conversion\TimestampHelper;
 
 /**
  * Utils class.
@@ -70,8 +71,7 @@ class Utils {
   public static function dateDbToStr($date_in, $ntype) {
     $date_inner = $date_in;
     if ((empty($date_inner)) ||
-//    (!(_node_expire_is_valid_time_stamp($date_inner)))) {
-      (!(self::isValidTimeStamp($date_inner)))) {
+      (!(TimestampHelper::isValidTimestamp($date_inner)))) {
       if (isset($ntype) &&
         !empty($ntype->default) &&
         (strtotime($ntype->default))) {
@@ -88,15 +88,6 @@ class Utils {
       $date_out = date(ConfigHandler::getDateFormat(), $date_inner);
     }
     return $date_out;
-  }
-
-  /**
-   * Checks timestamp to be valid.
-   */
-  public static function isValidTimeStamp($timestamp) {
-    return ((string) (int) $timestamp === $timestamp)
-    && ($timestamp <= PHP_INT_MAX)
-    && ($timestamp >= ~PHP_INT_MAX);
   }
 
   /**
