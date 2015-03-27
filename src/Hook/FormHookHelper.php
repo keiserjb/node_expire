@@ -59,6 +59,7 @@ class FormHookHelper {
       $ntypes[$form_state['values']['type']]['enabled']   = $form_state['values']['node_expire_enabled'];
     }
 
+    // TODO: replace ['node_expire'] => ['node_expire_default'], after that optimize
     $ntypes[$form_state['values']['type']]['default']   = $form_state['values']['node_expire'];
     $ntypes[$form_state['values']['type']]['max']       = $form_state['values']['node_expire_max'];
     $ntypes[$form_state['values']['type']]['required']  = $form_state['values']['node_expire_required'];

@@ -28,6 +28,7 @@ class FormHookHandler {
       $node_type  = $form['#node_type']->type;
       $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
       if ($handle_content_expiry != 0) {
+        // TODO: make both branches via common function.
         $form['workflow']['node_expire_enabled'] = array(
           '#title' => t('Enable Node Expiry'),
           '#description' => t('Allow nodes to expire after a certain amount of time.'),
@@ -51,7 +52,8 @@ class FormHookHandler {
         );
 
         // Text fields.
-        $form['workflow']['node_expire_container']['node_expire'] = array(
+//        $form['workflow']['node_expire_container']['node_expire'] = array(
+        $form['workflow']['node_expire_container']['node_expire_default'] = array(
           '#title' => t('Default expiration date'),
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
           '#type' => 'textfield',
@@ -74,7 +76,7 @@ class FormHookHandler {
         );
       }
       else {
-        $form['workflow']['node_expire'] = array(
+        $form['workflow']['node_expire_default'] = array(
           '#title' => t('Default expiration date'),
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this content type never expires.'),
           '#type' => 'textfield',
