@@ -2,18 +2,18 @@
 
 /**
  * @file
- * Utils class.
+ * CommonUtils class.
  */
 
-namespace Drupal\node_expire\Expire;
+namespace Drupal\node_expire\Utils;
 
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Conversion\TimestampHelper;
 
 /**
- * Utils class.
+ * CommonUtils class.
  */
-class Utils {
+class CommonUtils {
 
   /**
    * Convert date string to timestamp int.
@@ -88,6 +88,32 @@ class Utils {
       $date_out = date(ConfigHandler::getDateFormat(), $date_inner);
     }
     return $date_out;
+  }
+
+  /*
+   * Cleans up variables by template.
+   */
+  public static function doVariablesCleanupByTemplate($template) {
+    $result = db_query("
+    SELECT name FROM {variable}
+    WHERE name LIKE '" . $template ."'");
+    foreach ($result as $row) {
+      variable_del($row->name);
+    }
+  }
+
+  /*
+   * Cleans up redundant plain variables.
+   */
+  public static function doVariablesCleanup() {
+    // Delete node type related variables.
+    $types = node_type_get_types();
+    foreach ($types as $type) {
+      variable_del('node_expire_' . $type->type);
+      variable_del('node_expire_enabled_' . $type->type);
+      variable_del('node_expire_max_' . $type->type);
+      variable_del('node_expire_required_' . $type->type);
+    }
   }
 
   /**

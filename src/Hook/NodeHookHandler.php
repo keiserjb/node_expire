@@ -9,7 +9,7 @@ namespace Drupal\node_expire\Hook;
 
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Db\DbHandler;
-use Drupal\node_expire\Expire\Utils;
+use Drupal\node_expire\Utils\CommonUtils;
 
 /**
  * NodeHookHandler class.
@@ -129,7 +129,7 @@ class NodeHookHandler {
         }
         else {
           $ntype = isset($ntypes[$record->type]) ? $ntypes[$record->type] : NULL;
-          $nodes[$record->nid]->expire = Utils::dateDbToStr($record->expire, $ntype);
+          $nodes[$record->nid]->expire = CommonUtils::dateDbToStr($record->expire, $ntype);
         }
         $nodes[$record->nid]->expired = $record->expired;
         $nodes[$record->nid]->lastnotify = $record->lastnotify;
@@ -222,7 +222,7 @@ class NodeHookHandler {
       }
 
       // Expire.
-      $date_expire = Utils::dateStrToDb($node->expire, $ntype);
+      $date_expire = CommonUtils::dateStrToDb($node->expire, $ntype);
       $node_expire->expire = $date_expire;
 
       // Lastnotify.
@@ -251,7 +251,7 @@ class NodeHookHandler {
         $node_expire->expired = $node->original->expired;
         // Also get other Node expire values.
         // Expire.
-        $date_expire = Utils::dateStrToDb($node->original->expire, $ntype);
+        $date_expire = CommonUtils::dateStrToDb($node->original->expire, $ntype);
         $node_expire->expire = $date_expire;
         // Lastnotify.
         if (isset($node->original->lastnotify)) {

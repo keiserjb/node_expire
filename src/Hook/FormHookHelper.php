@@ -9,7 +9,11 @@ namespace Drupal\node_expire\Hook;
 
 
 use Drupal\node_expire\Config\ConfigHandler;
+use Drupal\node_expire\Utils\CommonUtils;
 
+/**
+ * FormHookHelper class.
+ */
 class FormHookHelper {
 
 
@@ -60,6 +64,8 @@ class FormHookHelper {
     $ntypes[$form_state['values']['type']]['required']  = $form_state['values']['node_expire_required'];
 
     variable_set('node_expire_ntypes', $ntypes);
+
+    CommonUtils::doVariablesCleanup();
   }
 
 }

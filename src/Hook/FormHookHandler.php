@@ -9,7 +9,7 @@ namespace Drupal\node_expire\Hook;
 
 
 use Drupal\node_expire\Config\ConfigHandler;
-use Drupal\node_expire\Expire\Utils;
+use Drupal\node_expire\Utils\CommonUtils;
 
 
 /**
@@ -135,7 +135,7 @@ class FormHookHandler {
       // Replace not set to default string.
       if (!isset($node->expire)) {
         // $ntype = isset($ntypes[$node->type]) ? $ntypes[$node->type] : NULL;
-        $node->expire = Utils::dateDbToStr('', $ntype);
+        $node->expire = CommonUtils::dateDbToStr('', $ntype);
       }
     }
     else {
