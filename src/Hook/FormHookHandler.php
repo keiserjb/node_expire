@@ -29,7 +29,7 @@ class FormHookHandler {
       $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
       if ($handle_content_expiry != 0) {
         // TODO: make both branches via common function.
-        $form['workflow']['node_expire_enabled'] = array(
+        $form['workflow']['node_expire_type_cfg_enabled'] = array(
           '#title' => t('Enable Node Expiry'),
           '#description' => t('Allow nodes to expire after a certain amount of time.'),
           '#type' => 'checkbox',
@@ -39,7 +39,7 @@ class FormHookHandler {
         // Visibility.
         $states = array(
           'visible' => array(
-            ':input[name="node_expire_enabled"]' => array('checked' => TRUE),
+            ':input[name="node_expire_type_cfg_enabled"]' => array('checked' => TRUE),
           ),
         );
 
@@ -53,14 +53,14 @@ class FormHookHandler {
 
         // Text fields.
 //        $form['workflow']['node_expire_container']['node_expire'] = array(
-        $form['workflow']['node_expire_container']['node_expire_default'] = array(
+        $form['workflow']['node_expire_container']['node_expire_type_cfg_default'] = array(
           '#title' => t('Default expiration date'),
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
           '#type' => 'textfield',
           '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
           '#states' => $states,
         );
-        $form['workflow']['node_expire_container']['node_expire_max'] = array(
+        $form['workflow']['node_expire_container']['node_expire_type_cfg_max'] = array(
           '#title' => t('Expiration date limit'),
           '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
           '#type' => 'textfield',
@@ -68,7 +68,7 @@ class FormHookHandler {
           '#states' => $states,
         );
 
-        $form['workflow']['node_expire_container']['node_expire_required'] = array(
+        $form['workflow']['node_expire_container']['node_expire_type_cfg_required'] = array(
           '#title' => t('Expiration date required'),
           '#type' => 'checkbox',
           '#default_value' => !empty($ntypes[$node_type]['required']),
@@ -76,21 +76,21 @@ class FormHookHandler {
         );
       }
       else {
-        $form['workflow']['node_expire_default'] = array(
+        $form['workflow']['node_expire_type_cfg_default'] = array(
           '#title' => t('Default expiration date'),
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this content type never expires.'),
           '#type' => 'textfield',
 
           '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
         );
-        $form['workflow']['node_expire_max'] = array(
+        $form['workflow']['node_expire_type_cfg_max'] = array(
           '#title' => t('Expiration date limit'),
           '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
           '#type' => 'textfield',
 
           '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
         );
-        $form['workflow']['node_expire_required'] = array(
+        $form['workflow']['node_expire_type_cfg_required'] = array(
           '#title' => t('Expiration date required'),
           '#type' => 'checkbox',
           '#default_value' => !empty($ntypes[$node_type]['required']),

@@ -107,15 +107,19 @@ class CommonUtils {
    */
   public static function doVariablesCleanup() {
     // TODO: Optimize and find out source of node_expire_page	N; .
+    // TODO: Add some common name like node_expire_type_cfg_
+    // for easy cleanup.
     // Delete node type related variables.
-    $types = node_type_get_types();
-    foreach ($types as $type) {
-//      variable_del('node_expire_' . $type->type);
-      variable_del('node_expire_default_' . $type->type);
-      variable_del('node_expire_enabled_' . $type->type);
-      variable_del('node_expire_max_' . $type->type);
-      variable_del('node_expire_required_' . $type->type);
-    }
+//    $types = node_type_get_types();
+//    foreach ($types as $type) {
+////      variable_del('node_expire_' . $type->type);
+//      variable_del('node_expire_default_' . $type->type);
+//      variable_del('node_expire_enabled_' . $type->type);
+//      variable_del('node_expire_max_' . $type->type);
+//      variable_del('node_expire_required_' . $type->type);
+//    }
+
+    self::doVariablesCleanupByTemplate('node_expire_type_cfg_%');
   }
 
   /**

@@ -72,6 +72,7 @@ function node_expire_uninstall() {
   variable_del('node_expire_handle_content_expiry');
   variable_del('node_expire_date_entry_elements');
   variable_del('node_expire_past_date_allowed');
+  variable_del('node_expire_date_format');
 
   // Delete node type related variables.
   $types = node_type_get_types();

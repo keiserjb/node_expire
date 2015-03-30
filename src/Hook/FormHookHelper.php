@@ -21,13 +21,13 @@ class FormHookHelper {
    * Implements hook_form_alter().
    */
   public static function doFormNodeTypeFormAlterValidate(&$form, &$form_state) {
-    $node_expire = &$form_state['values']['node_expire'];
+    $node_expire = &$form_state['values']['node_expire_type_cfg_default'];
     if (!empty($node_expire) and !strtotime($node_expire)) {
       form_set_error('node_expire',
         t('This values should be in PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'));
     }
 
-    $node_expire_max = &$form_state['values']['node_expire_max'];
+    $node_expire_max = &$form_state['values']['node_expire_type_cfg_max'];
     if (!empty($node_expire_max)) {
       if (!strtotime($node_expire_max)) {
         form_set_error('node_expire_max',
@@ -39,7 +39,7 @@ class FormHookHelper {
       }
     }
 
-    $node_expire_required = &$form_state['values']['node_expire_required'];
+    $node_expire_required = &$form_state['values']['node_expire_type_cfg_required'];
     if (!empty($node_expire_required)) {
       if (empty($node_expire)) {
         form_set_error('node_expire',
@@ -56,13 +56,13 @@ class FormHookHelper {
 
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
-      $ntypes[$form_state['values']['type']]['enabled']   = $form_state['values']['node_expire_enabled'];
+      $ntypes[$form_state['values']['type']]['enabled']   = $form_state['values']['node_expire_type_cfg_enabled'];
     }
 
     // TODO: replace ['node_expire'] => ['node_expire_default'], after that optimize
-    $ntypes[$form_state['values']['type']]['default']   = $form_state['values']['node_expire'];
-    $ntypes[$form_state['values']['type']]['max']       = $form_state['values']['node_expire_max'];
-    $ntypes[$form_state['values']['type']]['required']  = $form_state['values']['node_expire_required'];
+    $ntypes[$form_state['values']['type']]['default']   = $form_state['values']['node_expire_type_cfg_default'];
+    $ntypes[$form_state['values']['type']]['max']       = $form_state['values']['node_expire_type_cfg_max'];
+    $ntypes[$form_state['values']['type']]['required']  = $form_state['values']['node_expire_type_cfg_required'];
 
     variable_set('node_expire_ntypes', $ntypes);
 
