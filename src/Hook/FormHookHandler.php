@@ -163,9 +163,10 @@ class FormHookHandler {
         // TODO: Edit format description sting.
         $expire_field = array(
           '#title' => t('Expiration date'),
-          '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
+          '#description' => t('Time date to consider the node expired. Format: %time (%format).',
             array(
               '%time' => format_date(REQUEST_TIME, 'custom', ConfigHandler::getDateFormat()),
+              '%format' => ConfigHandler::getDateFormat(),
             )
           ),
           '#type' => 'date_popup',
@@ -179,9 +180,10 @@ class FormHookHandler {
         // TODO: Edit format description sting.
         $expire_field = array(
           '#title' => t('Expiration date'),
-          '#description' => t('Time date to consider the node expired. Format: %time (YYYY-MM-DD).',
+          '#description' => t('Time date to consider the node expired. Format: %time (%format).',
             array(
               '%time' => format_date(REQUEST_TIME, 'custom', ConfigHandler::getDateFormat()),
+              '%format' => ConfigHandler::getDateFormat(),
             )
           ),
           '#type' => 'textfield',

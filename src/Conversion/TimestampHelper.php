@@ -14,7 +14,8 @@ class TimestampHelper {
    * Converts timestamp to string.
    */
   public static function timestampToString($format, $timestamp) {
-    $str = date($format, $timestamp);
+    $dt = new \DateTime('@' . $timestamp);
+    $str = $dt->format($format);
     return $str;
   }
 
@@ -22,8 +23,8 @@ class TimestampHelper {
    * Converts string to timestamp.
    */
   public static function stringToTimestamp($format, $str) {
-    $timestamp =
-      \DateTime::createFromFormat('!' . $format, $str)->getTimestamp();
+    $timestamp
+      = \DateTime::createFromFormat('!' . $format, $str)->getTimestamp();
     return $timestamp;
   }
 

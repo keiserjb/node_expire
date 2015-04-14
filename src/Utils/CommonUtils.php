@@ -28,7 +28,6 @@ class CommonUtils {
    *   Timestamp (int) date representation for DB:
    *   timestamp int, NODE_EXPIRE_NO_EXPIRE as a special value.
    */
-  // function _node_expire_date_str_to_db($date_in, $ntype) {
   public static function dateStrToDb($date_in, $ntype) {
     if (!isset($date_in)) {
       $date_out = NODE_EXPIRE_NO_EXPIRE;
@@ -67,7 +66,6 @@ class CommonUtils {
    *   String date representation for UI:
    *   date string or ''.
    */
-  // function _node_expire_date_db_to_str($date_in, $ntype) {
   public static function dateDbToStr($date_in, $ntype) {
     $date_inner = $date_in;
     if ((empty($date_inner)) ||
@@ -96,7 +94,7 @@ class CommonUtils {
   public static function doVariablesCleanupByTemplate($template) {
     $result = db_query("
     SELECT name FROM {variable}
-    WHERE name LIKE '" . $template ."'");
+    WHERE name LIKE '" . $template . "'");
     foreach ($result as $row) {
       variable_del($row->name);
     }
@@ -110,15 +108,6 @@ class CommonUtils {
     // TODO: Add some common name like node_expire_type_cfg_
     // for easy cleanup.
     // Delete node type related variables.
-//    $types = node_type_get_types();
-//    foreach ($types as $type) {
-////      variable_del('node_expire_' . $type->type);
-//      variable_del('node_expire_default_' . $type->type);
-//      variable_del('node_expire_enabled_' . $type->type);
-//      variable_del('node_expire_max_' . $type->type);
-//      variable_del('node_expire_required_' . $type->type);
-//    }
-
     self::doVariablesCleanupByTemplate('node_expire_type_cfg_%');
   }
 
