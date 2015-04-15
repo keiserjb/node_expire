@@ -88,6 +88,55 @@ class CommonUtils {
     return $date_out;
   }
 
+  /**
+   * Converts date string to timestamp int.
+   *
+   * NODE_EXPIRE_NO_EXPIRE and '' are used as special values.
+   */
+  public static function strToTimestamp($date_in) {
+    // Can be placed into exception. Leaved here for faster execution.
+    if (!isset($date_in)) {
+      $timestamp = NODE_EXPIRE_NO_EXPIRE;
+      return $timestamp;
+    }
+
+    $date_inner = trim($date_in);
+    try {
+      $format = ConfigHandler::getDateFormat();
+      $timestamp = TimestampHelper::stringToTimestamp($format, $date_inner);
+    }
+    catch (\Exception $e) {
+      $timestamp = NODE_EXPIRE_NO_EXPIRE;
+    }
+
+    return $timestamp;
+  }
+
+  /**
+   * Converts timestamp int to date string.
+   *
+   * NODE_EXPIRE_NO_EXPIRE and '' are used as special values.
+   */
+  public static function timestampToStr($date_in) {
+    $date_inner = $date_in;
+    if (empty($date_inner)) {
+      $str = '';
+    }
+    elseif ($date_inner >= NODE_EXPIRE_NO_EXPIRE) {
+      $str = '';
+    }
+    else {
+      try {
+        $format = ConfigHandler::getDateFormat();
+        $str = TimestampHelper::timestampToString($format, $date_inner);
+      }
+      catch (\Exception $e) {
+        $str = '';
+      }
+    }
+    return $str;
+  }
+
   /*
    * Cleans up variables by template.
    */

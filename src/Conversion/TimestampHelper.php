@@ -1,13 +1,15 @@
 <?php
+
 /**
- * Created by PhpStorm.
- * User: root
- * Date: 26/03/15
- * Time: 10:32 AM
+ * @file
+ * TimestampHelper class.
  */
 
 namespace Drupal\node_expire\Conversion;
 
+/**
+ * TimestampHelper class.
+ */
 class TimestampHelper {
 
   /**
@@ -16,6 +18,9 @@ class TimestampHelper {
   public static function timestampToString($format, $timestamp) {
     $dt = new \DateTime('@' . $timestamp);
     $str = $dt->format($format);
+    if (!$str) {
+      throw new \Exception(t('Wrong timestamp or format.'));
+    }
     return $str;
   }
 
@@ -23,8 +28,11 @@ class TimestampHelper {
    * Converts string to timestamp.
    */
   public static function stringToTimestamp($format, $str) {
-    $timestamp
-      = \DateTime::createFromFormat('!' . $format, $str)->getTimestamp();
+    $dt = \DateTime::createFromFormat('!' . $format, $str);
+    if (!$dt) {
+      throw new \Exception(t('Wrong datetime string.'));
+    }
+    $timestamp = $dt->getTimestamp();
     return $timestamp;
   }
 
