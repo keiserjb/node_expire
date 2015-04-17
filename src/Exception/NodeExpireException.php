@@ -12,8 +12,8 @@ namespace Drupal\node_expire\Exception;
  */
 class NodeExpireException extends \Exception
 {
-  public function __construct($message, $code = 0, Exception $previous = null) {
-    // make sure everything is assigned properly
+  public function __construct($message, $code = 0, \Exception $previous = null) {
+    // Make sure everything is assigned properly.
     parent::__construct($message, $code, $previous);
   }
 }

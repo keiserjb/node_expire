@@ -35,6 +35,7 @@ class CommonUtils {
     }
 
     $date_inner = trim($date_in);
+    /*
     if (!strtotime($date_inner)) {
       // Make a valid date string.
       if (isset($ntype) &&
@@ -49,6 +50,8 @@ class CommonUtils {
     }
 
     $date_out = strtotime($date_inner);
+    */
+    $date_out = self::strToTimestamp($date_inner);
 
     return $date_out;
   }
@@ -70,10 +73,9 @@ class CommonUtils {
     $date_inner = $date_in;
     if ((empty($date_inner)) ||
       (!(TimestampHelper::isValidTimestamp($date_inner)))) {
-      if (isset($ntype) &&
-        !empty($ntype->default) &&
-        (strtotime($ntype->default))) {
-        $date_out = $ntype->default;
+      if (isset($ntype) && !empty($ntype['default'])) {
+        $default = $ntype['default'];
+        $date_out = self::getDateStrFromDefault($default);
       }
       else {
         $date_out = '';
@@ -83,8 +85,29 @@ class CommonUtils {
       $date_out = '';
     }
     else {
-      $date_out = date(ConfigHandler::getDateFormat(), $date_inner);
+      // $date_out = date(ConfigHandler::getDateFormat(), $date_inner);
+      $date_out = self::timestampToStr($date_inner);
     }
+    return $date_out;
+  }
+
+  public static function getDateStrFromDefault($default) {
+    if (is_int($default)) {
+      // It is timestamp, handle it.
+      $date_out = self::timestampToStr($default);
+    }
+    else {
+      // Maybe legacy string from old version.
+      try {
+        $format = 'Y-m-d';
+        $timestamp = TimestampHelper::stringToTimestamp($format, $default);
+        $date_out = self::timestampToStr($timestamp);
+      }
+      catch (\Exception $e) {
+        $date_out = '';
+      }
+    }
+
     return $date_out;
   }
 

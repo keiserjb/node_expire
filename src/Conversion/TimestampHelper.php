@@ -7,6 +7,8 @@
 
 namespace Drupal\node_expire\Conversion;
 
+use Drupal\node_expire\Exception\NodeExpireException;
+
 /**
  * TimestampHelper class.
  */
@@ -16,10 +18,11 @@ class TimestampHelper {
    * Converts timestamp to string.
    */
   public static function timestampToString($format, $timestamp) {
-    $dt = new \DateTime('@' . $timestamp);
+    $dt = new \DateTime();
+    $dt->setTimestamp($timestamp);
     $str = $dt->format($format);
     if (!$str) {
-      throw new \Exception(t('Wrong timestamp or format.'));
+      throw new NodeExpireException(t('Wrong timestamp or format.'));
     }
     return $str;
   }
@@ -30,7 +33,7 @@ class TimestampHelper {
   public static function stringToTimestamp($format, $str) {
     $dt = \DateTime::createFromFormat('!' . $format, $str);
     if (!$dt) {
-      throw new \Exception(t('Wrong datetime string.'));
+      throw new NodeExpireException(t('Wrong datetime string.'));
     }
     $timestamp = $dt->getTimestamp();
     return $timestamp;
