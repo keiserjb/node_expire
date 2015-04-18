@@ -8,6 +8,8 @@
 namespace Drupal\node_expire\Hook;
 
 
+use Drupal\node_expire\Actions\ActionsHelper;
+use Drupal\node_expire\Actions\ActionTypeEnum;
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Utils\CommonUtils;
 
@@ -76,6 +78,15 @@ class FormHookHandler {
           '#default_value' => !empty($ntypes[$node_type]['required']),
           '#states' => $states,
         );
+        $options = ActionsHelper::getActionOptions();
+        $form['workflow']['node_expire_container']['node_expire_type_cfg_action_type'] = array(
+          '#type'          => 'select',
+          '#title'         => t('Action to do'),
+          '#default_value' => self::getActionType($ntypes, $node_type),
+          '#options'       => $options,
+          '#description'   => t('Action to do.'),
+          '#states' => $states,
+        );
       }
       else {
         $form['workflow']['node_expire_type_cfg_default'] = array(
@@ -103,6 +114,15 @@ class FormHookHandler {
       // module_load_include('ntype.inc', 'node_expire');
       $form['#validate'][]  = '_node_expire_form_node_type_form_alter_validate';
       $form['#submit'][]    = '_node_expire_form_node_type_form_alter_submit';
+    }
+  }
+
+  private static function getActionType(&$ntypes, $node_type) {
+    if (empty($ntypes[$node_type]['action_type'])) {
+      return ActionsHelper::filterForRules(ActionTypeEnum::RULES_EVENT);
+    }
+    else {
+      return ActionsHelper::filterForRules($ntypes[$node_type]['action_type']);
     }
   }
 

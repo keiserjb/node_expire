@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * @file
+ * ActionsHelper class.
+ */
+
+namespace Drupal\node_expire\Actions;
+
+/**
+ * ActionsHelper class.
+ */
+class ActionsHelper {
+
+  public static function getActionOptions() {
+    $arr = array();
+
+    // 0.
+    $arr[ActionTypeEnum::NONE] = t('None (do nothing)');
+
+    // 1.
+    if (module_exists('rules')) {
+      $arr[ActionTypeEnum::RULES_EVENT] = t('Invoke Rules event');
+    }
+
+    // 2.
+    $arr[ActionTypeEnum::NODE_PUBLISH] = t('Node publish');
+    // 3.
+    $arr[ActionTypeEnum::NODE_UNPUBLISH] = t('Node unpublish');
+    // 4.
+    $arr[ActionTypeEnum::NODE_STICKY] = t('Make node sticky');
+    // 5.
+    $arr[ActionTypeEnum::NODE_UNSTICKY] = t('Make node unsticky');
+
+    return $arr;
+  }
+
+  public static function filterForRules($in) {
+    $out = $in;
+    if ($out == ActionTypeEnum::RULES_EVENT) {
+      if (!module_exists('rules')) {
+        $out = ActionTypeEnum::NONE;
+      }
+    }
+    return $out;
+  }
+
+}

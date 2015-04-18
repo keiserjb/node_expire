@@ -4,7 +4,7 @@ core = 7.x
 package         = Workflow
 configure = admin/config/workflow/node_expire/settings
 php = 5.3
-dependencies[]  = rules
+; dependencies[]  = rules
 dependencies[] = xautoload (>= 7.x-5.0)
 
 ; Tests.

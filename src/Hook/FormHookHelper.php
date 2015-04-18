@@ -8,6 +8,7 @@
 namespace Drupal\node_expire\Hook;
 
 
+use Drupal\node_expire\Actions\ActionsHelper;
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Utils\CommonUtils;
 
@@ -35,7 +36,7 @@ class FormHookHelper {
       }
       elseif (strtotime($node_expire) > strtotime($node_expire_max)) {
         form_set_error('node_expire_max',
-          t('This value cannot be earlier then the default value.'));
+          t('This value cannot be earlier then the maximum value.'));
       }
     }
 
@@ -64,7 +65,10 @@ class FormHookHelper {
       = CommonUtils::strToTimestamp($form_state['values']['node_expire_type_cfg_default']);
     $ntypes[$form_state['values']['type']]['max']
       = CommonUtils::strToTimestamp($form_state['values']['node_expire_type_cfg_max']);
-    $ntypes[$form_state['values']['type']]['required']  = $form_state['values']['node_expire_type_cfg_required'];
+    $ntypes[$form_state['values']['type']]['required']
+      = $form_state['values']['node_expire_type_cfg_required'];
+    $ntypes[$form_state['values']['type']]['action_type']
+      = ActionsHelper::filterForRules($form_state['values']['node_expire_type_cfg_action_type']);
 
     variable_set('node_expire_ntypes', $ntypes);
 
