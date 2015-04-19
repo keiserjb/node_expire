@@ -62,9 +62,9 @@ class FormHookHelper {
 
     // TODO: replace ['node_expire'] => ['node_expire_default'], after that optimize.
     $ntypes[$form_state['values']['type']]['default']
-      = CommonUtils::strToTimestamp($form_state['values']['node_expire_type_cfg_default']);
+      = CommonUtils::strToTimestampConfig($form_state['values']['node_expire_type_cfg_default']);
     $ntypes[$form_state['values']['type']]['max']
-      = CommonUtils::strToTimestamp($form_state['values']['node_expire_type_cfg_max']);
+      = CommonUtils::strToTimestampConfig($form_state['values']['node_expire_type_cfg_max']);
     $ntypes[$form_state['values']['type']]['required']
       = $form_state['values']['node_expire_type_cfg_required'];
     $ntypes[$form_state['values']['type']]['action_type']

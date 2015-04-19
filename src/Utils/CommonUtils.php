@@ -96,6 +96,9 @@ class CommonUtils {
       // It is timestamp, handle it.
       $date_out = self::timestampToStr($default);
     }
+    elseif (TimestampHelper::isInterval($default)) {
+      $date_out = $default;
+    }
     else {
       // Maybe legacy string from old version.
       try {
@@ -127,6 +130,31 @@ class CommonUtils {
     try {
       $format = ConfigHandler::getDateFormat();
       $timestamp = TimestampHelper::stringToTimestamp($format, $date_inner);
+    }
+    catch (\Exception $e) {
+      $timestamp = NODE_EXPIRE_NO_EXPIRE;
+    }
+
+    return $timestamp;
+  }
+
+  /**
+   * Converts date string to timestamp int.
+   *
+   * NODE_EXPIRE_NO_EXPIRE and '' are used as special values.
+   * Intervals are accepted as well.
+   */
+  public static function strToTimestampConfig($date_in) {
+    // Can be placed into exception. Leaved here for faster execution.
+    if (!isset($date_in)) {
+      $timestamp = NODE_EXPIRE_NO_EXPIRE;
+      return $timestamp;
+    }
+
+    $date_inner = trim($date_in);
+    try {
+      $format = ConfigHandler::getDateFormat();
+      $timestamp = TimestampHelper::stringToTimestampAdvConfig($format, $date_inner);
     }
     catch (\Exception $e) {
       $timestamp = NODE_EXPIRE_NO_EXPIRE;

@@ -40,6 +40,58 @@ class TimestampHelper {
   }
 
   /**
+   * Converts string to timestamp with interval option checking.
+   */
+  public static function stringToTimestampAdv($format, $str) {
+    $dt = \DateTime::createFromFormat('!' . $format, $str);
+    if (!$dt) {
+      // Try if string is an interval.
+      $dt = new \DateTime();
+      $dt->modify($str);
+      if (!$dt) {
+        throw new NodeExpireException(t('Wrong datetime/interval string.'));
+      }
+    }
+    $timestamp = $dt->getTimestamp();
+    return $timestamp;
+  }
+
+  /**
+   * Converts string to timestamp with interval option checking.
+   */
+  public static function stringToTimestampAdvConfig($format, $str) {
+    $dt = \DateTime::createFromFormat('!' . $format, $str);
+    if (!$dt) {
+      // Try if string is an interval.
+      $dt = new \DateTime();
+      $dt->modify($str);
+      if (!$dt) {
+        throw new NodeExpireException(t('Wrong datetime/interval string.'));
+      }
+      else {
+        return $str;
+      }
+    }
+    $timestamp = $dt->getTimestamp();
+    return $timestamp;
+  }
+
+  /**
+   * Check is the string an interval.
+   */
+  public static function isInterval($str) {
+    // Try if string is an interval.
+    $dt = new \DateTime();
+    $dt->modify($str);
+    if (!$dt) {
+      return false;
+    }
+    else {
+      return true;
+    }
+  }
+
+  /**
    * Checks timestamp to be valid.
    */
   public static function isValidTimestamp($timestamp) {

@@ -157,6 +157,9 @@ class NodeHookHandler {
    */
   // function _node_expire_node_validate(&$ntype, $node) {
   private static function doNodeValidate(&$ntype, $node) {
+    // Bypass validate so far.
+    return;
+
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
       if (!isset($ntype['enabled']) || !$ntype['enabled']) {
