@@ -11,6 +11,7 @@ namespace Drupal\node_expire\Hook;
 use Drupal\node_expire\Actions\ActionsHelper;
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Utils\CommonUtils;
+use Drupal\node_expire\Utils\TimestampUtils;
 
 /**
  * FormHookHelper class.
@@ -62,9 +63,9 @@ class FormHookHelper {
 
     // TODO: replace ['node_expire'] => ['node_expire_default'], after that optimize.
     $ntypes[$form_state['values']['type']]['default']
-      = CommonUtils::strToTimestampConfig($form_state['values']['node_expire_type_cfg_default']);
+      = TimestampUtils::dateStrToCfgDefault($form_state['values']['node_expire_type_cfg_default']);
     $ntypes[$form_state['values']['type']]['max']
-      = CommonUtils::strToTimestampConfig($form_state['values']['node_expire_type_cfg_max']);
+      = TimestampUtils::dateStrToCfgDefault($form_state['values']['node_expire_type_cfg_max']);
     $ntypes[$form_state['values']['type']]['required']
       = $form_state['values']['node_expire_type_cfg_required'];
     $ntypes[$form_state['values']['type']]['action_type']

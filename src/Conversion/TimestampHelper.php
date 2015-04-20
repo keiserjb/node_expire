@@ -40,49 +40,27 @@ class TimestampHelper {
   }
 
   /**
-   * Converts string to timestamp with interval option checking.
-   */
-  public static function stringToTimestampAdv($format, $str) {
-    $dt = \DateTime::createFromFormat('!' . $format, $str);
-    if (!$dt) {
-      // Try if string is an interval.
-      $dt = new \DateTime();
-      $dt->modify($str);
-      if (!$dt) {
-        throw new NodeExpireException(t('Wrong datetime/interval string.'));
-      }
-    }
-    $timestamp = $dt->getTimestamp();
-    return $timestamp;
-  }
-
-  /**
-   * Converts string to timestamp with interval option checking.
-   */
-  public static function stringToTimestampAdvConfig($format, $str) {
-    $dt = \DateTime::createFromFormat('!' . $format, $str);
-    if (!$dt) {
-      // Try if string is an interval.
-      $dt = new \DateTime();
-      $dt->modify($str);
-      if (!$dt) {
-        throw new NodeExpireException(t('Wrong datetime/interval string.'));
-      }
-      else {
-        return $str;
-      }
-    }
-    $timestamp = $dt->getTimestamp();
-    return $timestamp;
-  }
-
-  /**
    * Check is the string an interval.
    */
   public static function isInterval($str) {
+
+    $str1 = trim($str);
+
+    if (empty($str1)) {
+      return false;
+    }
+
+    $str2 = substr($str1, 0, 1);
+    if (($str2 == '+') || ($str2 == '-')) {
+      // Continue.
+    }
+    else {
+      return false;
+    }
+
     // Try if string is an interval.
     $dt = new \DateTime();
-    $dt->modify($str);
+    $dt->modify($str1);
     if (!$dt) {
       return false;
     }

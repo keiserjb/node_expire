@@ -12,6 +12,7 @@ use Drupal\node_expire\Actions\ActionsHelper;
 use Drupal\node_expire\Actions\ActionTypeEnum;
 use Drupal\node_expire\Config\ConfigHandler;
 use Drupal\node_expire\Utils\CommonUtils;
+use Drupal\node_expire\Utils\TimestampUtils;
 
 
 /**
@@ -60,7 +61,7 @@ class FormHookHandler {
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
           '#type' => 'textfield',
           // '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
-          '#default_value' => empty($ntypes[$node_type]['default']) ? '' : CommonUtils::getDateStrFromDefault($ntypes[$node_type]['default']),
+          '#default_value' => empty($ntypes[$node_type]['default']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['default']),
           '#states' => $states,
         );
         $form['workflow']['node_expire_container']['node_expire_type_cfg_max'] = array(
@@ -68,7 +69,7 @@ class FormHookHandler {
           '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
           '#type' => 'textfield',
           // '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
-          '#default_value' => empty($ntypes[$node_type]['max']) ? '' : CommonUtils::getDateStrFromDefault($ntypes[$node_type]['max']),
+          '#default_value' => empty($ntypes[$node_type]['max']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['max']),
           '#states' => $states,
         );
 
@@ -159,7 +160,7 @@ class FormHookHandler {
       // Replace not set to default string.
       if (!isset($node->expire)) {
         // $ntype = isset($ntypes[$node->type]) ? $ntypes[$node->type] : NULL;
-        $node->expire = CommonUtils::dateDbToStr('', $ntype);
+        $node->expire = TimestampUtils::dateDbToStr('', $ntype);
       }
     }
     else {
