@@ -5,10 +5,10 @@
  * CommonUtils class.
  */
 
-namespace Drupal\node_expire\Utils;
+namespace Drupal\node_expire\Module\Utils;
 
-use Drupal\node_expire\Config\ConfigHandler;
-use Drupal\node_expire\Conversion\TimestampHelper;
+use Drupal\node_expire\Module\Config\ConfigHandler;
+use Drupal\node_expire\Module\Conversion\TimestampHelper;
 
 /**
  * CommonUtils class.

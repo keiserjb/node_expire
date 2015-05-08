@@ -6,7 +6,7 @@
  * Time: 4:39 PM
  */
 
-namespace Drupal\node_expire\Config;
+namespace Drupal\node_expire\Module\Config;
 
 
 class NodeTypesConfigHandler {

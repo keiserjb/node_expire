@@ -5,9 +5,9 @@
  * AdminHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
-use Drupal\node_expire\Config\ConfigHandler;
+use Drupal\node_expire\Module\Config\ConfigHandler;
 
 /**
  * AdminHookHandler class.

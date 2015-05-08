@@ -5,7 +5,7 @@
  * NodeExpireException class.
  */
 
-namespace Drupal\node_expire\Exception;
+namespace Drupal\node_expire\Module\Exception;
 
 /**
  * NodeExpireException class.

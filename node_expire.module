@@ -5,11 +5,11 @@
  * Set a timer into your content, allowing you to perform customized actions.
  */
 
-use Drupal\node_expire\Hook\CommonHookHandler;
-use Drupal\node_expire\Hook\FormHookHandler;
-use Drupal\node_expire\Hook\FormHookHelper;
-use Drupal\node_expire\Hook\NodeHookHandler;
-use Drupal\node_expire\Hook\ViewsHookHandler;
+use Drupal\node_expire\Module\Hook\CommonHookHandler;
+use Drupal\node_expire\Module\Hook\FormHookHandler;
+use Drupal\node_expire\Module\Hook\FormHookHelper;
+use Drupal\node_expire\Module\Hook\NodeHookHandler;
+use Drupal\node_expire\Module\Hook\ViewsHookHandler;
 
 // Will be placed to the "expire" field corresponding empty
 // ("never expire") strings. 2145934800 is 2038-01-01.

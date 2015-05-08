@@ -5,7 +5,7 @@
  * Rules module integration.
  */
 
-use Drupal\node_expire\Hook\RulesHookHandler;
+use Drupal\node_expire\Module\Hook\RulesHookHandler;
 
 /**
  * Implements hook_rules_action_info().

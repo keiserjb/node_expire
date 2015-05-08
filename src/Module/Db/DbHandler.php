@@ -5,7 +5,7 @@
  * DbHandler class.
  */
 
-namespace Drupal\node_expire\Db;
+namespace Drupal\node_expire\Module\Db;
 
 /**
  * DbHandler class.

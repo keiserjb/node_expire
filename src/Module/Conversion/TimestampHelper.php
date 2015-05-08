@@ -5,9 +5,9 @@
  * TimestampHelper class.
  */
 
-namespace Drupal\node_expire\Conversion;
+namespace Drupal\node_expire\Module\Conversion;
 
-use Drupal\node_expire\Exception\NodeExpireException;
+use Drupal\node_expire\Module\Exception\NodeExpireException;
 
 /**
  * TimestampHelper class.

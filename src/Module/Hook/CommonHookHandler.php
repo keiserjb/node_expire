@@ -5,10 +5,10 @@
  * CommonHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
-use Drupal\node_expire\Config\ConfigHandler;
-use Drupal\node_expire\Db\DbHandler;
+use Drupal\node_expire\Module\Config\ConfigHandler;
+use Drupal\node_expire\Module\Db\DbHandler;
 
 /**
  * CommonHookHandler class.

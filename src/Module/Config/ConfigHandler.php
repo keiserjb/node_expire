@@ -5,7 +5,7 @@
  * ConfigHandler class.
  */
 
-namespace Drupal\node_expire\Config;
+namespace Drupal\node_expire\Module\Config;
 
 /**
  * ConfigHandler class.

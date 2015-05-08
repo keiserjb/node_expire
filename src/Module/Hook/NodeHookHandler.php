@@ -5,11 +5,11 @@
  * NodeHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
-use Drupal\node_expire\Config\ConfigHandler;
-use Drupal\node_expire\Db\DbHandler;
-use Drupal\node_expire\Utils\TimestampUtils;
+use Drupal\node_expire\Module\Config\ConfigHandler;
+use Drupal\node_expire\Module\Db\DbHandler;
+use Drupal\node_expire\Module\Utils\TimestampUtils;
 
 /**
  * NodeHookHandler class.
