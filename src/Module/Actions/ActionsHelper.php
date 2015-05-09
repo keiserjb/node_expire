@@ -31,6 +31,10 @@ class ActionsHelper {
     $arr[ActionTypeEnum::NODE_STICKY] = t('Make node sticky');
     // 5.
     $arr[ActionTypeEnum::NODE_UNSTICKY] = t('Make node unsticky');
+    // 6.
+    $arr[ActionTypeEnum::NODE_PROMOTE_TO_FRONT] = t('Promote node to front page');
+    // 7.
+    $arr[ActionTypeEnum::NODE_REMOVE_FROM_FRONT] = t('Remove node from front page');
 
     return $arr;
   }
