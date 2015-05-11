@@ -7,7 +7,10 @@
 
 namespace Drupal\node_expire\Module\Hook;
 
+use Drupal\node_expire\Module\Actions\ActionsHandler;
+use Drupal\node_expire\Module\Actions\ActionsHelper;
 use Drupal\node_expire\Module\Config\ConfigHandler;
+use Drupal\node_expire\Module\Config\NodeTypesConfigHandler;
 use Drupal\node_expire\Module\Db\DbHandler;
 
 /**
@@ -27,11 +30,22 @@ class CommonHookHandler {
       $result = DbHandler::selectExpiredNonFlagged();
     }
     // $nids = array();
+    // Create NodeTypesConfigHandler once for whole cycle.
+    $configHandler = new NodeTypesConfigHandler();
     foreach ($result as $record) {
-      // $nids[] = $record->nid;
-      DbHandler::setExpired($record->nid);
-      $node = node_load($record->nid);
-      rules_invoke_event('node_expired', $node);
+      // Try to handle the record.
+      try {
+        // $nids[] = $record->nid;
+        $node_type = $record->type;
+        $action_type = $configHandler->getActionType($node_type);
+        $nid = $record->nid;
+        DbHandler::setExpired($nid);
+        // $node = node_load($record->nid);
+        // rules_invoke_event('node_expired', $node);
+        ActionsHandler::doAction($action_type, $nid);
+      } catch (\Exception $e) {
+        // TODO: Add configurable logging.
+      }
     }
   }
 

@@ -75,10 +75,30 @@ class NodeTypesConfigHandler {
       'default' => '2016-01-01',
       'max' => '',
       'required' => 0,
+      'action_type' => 0,
     );
 
     return $config_default;
   }
+
+  /**
+   * Returns action type.
+   *
+   * @param string $node_type
+   *   Node type.
+   */
+  public function getActionType($node_type) {
+    $config = $this->getNodeTypeConfig($node_type);
+    if (isset($config['action_type'])) {
+      $action_type = $config['action_type'];
+    }
+    else {
+      $action_type = 0;
+    }
+
+    return $action_type;
+  }
+
 
 //  /**
 //   * Returns update expiry start.
