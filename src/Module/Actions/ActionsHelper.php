@@ -12,6 +12,9 @@ namespace Drupal\node_expire\Module\Actions;
  */
 class ActionsHelper {
 
+  /**
+   * Makes Action options array for Form UI.
+   */
   public static function getActionOptions() {
     $arr = array();
 
@@ -39,6 +42,9 @@ class ActionsHelper {
     return $arr;
   }
 
+  /**
+   * Converts Action type RULES_EVENT to NONE if Rules module is not installed.
+   */
   public static function filterForRules($in) {
     $out = $in;
     if ($out == ActionTypeEnum::RULES_EVENT) {

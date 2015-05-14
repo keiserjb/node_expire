@@ -15,7 +15,7 @@ use Drupal\node_expire\Module\Conversion\TimestampHelper;
  */
 class CommonUtils {
 
-  /*
+  /**
    * Cleans up variables by template.
    */
   public static function doVariablesCleanupByTemplate($template) {
@@ -27,7 +27,7 @@ class CommonUtils {
     }
   }
 
-  /*
+  /**
    * Cleans up redundant plain variables.
    */
   public static function doVariablesCleanup() {

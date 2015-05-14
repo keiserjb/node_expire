@@ -43,7 +43,8 @@ class CommonHookHandler {
         // $node = node_load($record->nid);
         // rules_invoke_event('node_expired', $node);
         ActionsHandler::doAction($action_type, $nid);
-      } catch (\Exception $e) {
+      }
+      catch (\Exception $e) {
         // TODO: Add configurable logging.
       }
     }

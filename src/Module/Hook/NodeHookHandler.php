@@ -143,22 +143,23 @@ class NodeHookHandler {
   private static function doNodePrepare(&$ntype, $node) {
     // To prevent default value 1969-12-31 check also $ntypes['default'].
     if (!isset($node->expire) && $ntype['default']) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
+      // $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
+      $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
+        FALSE);
     }
     // This gives a way to users without edit exipration permission
     // to update nodes with default expiration.
     if (isset($node->expire) && !user_access('edit node expire')) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
+      // $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
+      $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
+        FALSE);
     }
   }
 
   /**
    * Implements hook_node_validate().
    */
-  // function _node_expire_node_validate(&$ntype, $node) {
   private static function doNodeValidate(&$ntype, $node) {
-    // Bypass validate so far.
-    return;
 
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
@@ -190,7 +191,6 @@ class NodeHookHandler {
   /**
    * Implements hook_node_update() and hook_node_insert().
    */
-  // function _node_expire_node_update_insert(&$ntype, $node) {
   private static function doNodeUpdateInsert(&$ntype, $node) {
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry == 0) {
@@ -220,7 +220,7 @@ class NodeHookHandler {
       // For compatibility with Node Clone module.
       // Set default $node->expire value if it is not set.
       if (!isset($node->expire)) {
-        //_node_expire_node_prepare($ntype, $node);
+        // _node_expire_node_prepare($ntype, $node);
         self::doNodePrepare($ntype, $node);
       }
 

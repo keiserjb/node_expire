@@ -1,38 +1,31 @@
 <?php
+
 /**
- * Created by PhpStorm.
- * User: root
- * Date: 08/04/15
- * Time: 4:39 PM
+ * @file
+ * NodeTypesConfigHandler class.
  */
 
 namespace Drupal\node_expire\Module\Config;
 
 
+/**
+ * NodeTypesConfigHandler class.
+ *
+ * Defines config handler for node types.
+ */
 class NodeTypesConfigHandler {
 
   /**
-   * Period.
+   * Array with configs for node types.
    *
    * @var array
    */
   protected $nodeTypeConfigs;
 
   /**
-   * Constructs a NodeTypeConfigHandler object.
+   * Constructs a NodeTypesConfigHandler object.
    */
   public function __construct() {
-    $this->loadConfig();
-  }
-
-  /**
-   * Constructs a NodeTypeConfigHandler object.
-   *
-   * @param string $node_type
-   *   Node type.
-   */
-  public function example($node_type) {
-    $this->nodeType = $node_type;
     $this->loadConfig();
   }
 
@@ -72,7 +65,7 @@ class NodeTypesConfigHandler {
   protected function getNodeTypeConfigDefault() {
     $config_default = array(
       'enabled' => 1,
-      'default' => '2016-01-01',
+      'default' => '2038-01-01',
       'max' => '',
       'required' => 0,
       'action_type' => 0,
@@ -98,45 +91,5 @@ class NodeTypesConfigHandler {
 
     return $action_type;
   }
-
-
-//  /**
-//   * Returns update expiry start.
-//   */
-//  public function getUpdateExpiryStart() {
-//    $config = $this->getNodeTypeConfig();
-//    if (isset($config['update_expiry_start'])) {
-//      return $config['update_expiry_start'];
-//    }
-//    else {
-//      return 1;
-//    }
-//  }
-//
-//  /**
-//   * Returns update expiry interval.
-//   */
-//  public function getUpdateExpiryInterval() {
-//    $config = $this->getNodeTypeConfig();
-//    if (isset($config['update_expiry_interval'])) {
-//      return $config['update_expiry_interval'];
-//    }
-//    else {
-//      return 4;
-//    }
-//  }
-//
-//  /**
-//   * Returns update expiry multiplier.
-//   */
-//  public function getUpdateExpiryMultiplier() {
-//    $config = $this->getNodeTypeConfig();
-//    if (isset($config['update_expiry_multiplier'])) {
-//      return $config['update_expiry_multiplier'];
-//    }
-//    else {
-//      return 1;
-//    }
-//  }
 
 }

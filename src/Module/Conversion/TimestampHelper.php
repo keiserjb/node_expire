@@ -40,6 +40,34 @@ class TimestampHelper {
   }
 
   /**
+   * Converts string interval to timestamp.
+   */
+  public static function stringIntervalToTimestampOld($strInterval) {
+    $timestamp = strtotime($strInterval, REQUEST_TIME);;
+    return $timestamp;
+  }
+
+  /**
+   * Converts string interval to timestamp.
+   */
+  public static function stringIntervalToTimestamp($strInterval) {
+    $dt = new \DateTime();
+    $dt->setTimestamp(REQUEST_TIME);
+    $dt->modify($strInterval);
+    $timestamp = $dt->getTimestamp();
+    return $timestamp;
+  }
+
+  /**
+   * Converts timestamp to DateTime.
+   */
+  public static function timestampToDateTime($timestamp) {
+    $dt = new \DateTime();
+    $dt->setTimestamp($timestamp);
+    return $dt;
+  }
+
+  /**
    * Check is the string an interval.
    */
   public static function isInterval($str) {
@@ -47,7 +75,7 @@ class TimestampHelper {
     $str1 = trim($str);
 
     if (empty($str1)) {
-      return false;
+      return FALSE;
     }
 
     $str2 = substr($str1, 0, 1);
@@ -55,17 +83,17 @@ class TimestampHelper {
       // Continue.
     }
     else {
-      return false;
+      return FALSE;
     }
 
     // Try if string is an interval.
     $dt = new \DateTime();
     $dt->modify($str1);
     if (!$dt) {
-      return false;
+      return FALSE;
     }
     else {
-      return true;
+      return TRUE;
     }
   }
 

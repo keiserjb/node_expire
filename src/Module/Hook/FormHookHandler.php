@@ -55,11 +55,12 @@ class FormHookHandler {
         );
 
         // Text fields.
-//        $form['workflow']['node_expire_container']['node_expire'] = array(
+        // $form['workflow']['node_expire_container']['node_expire'] = array(
         $form['workflow']['node_expire_container']['node_expire_type_cfg_default'] = array(
           '#title' => t('Default expiration date'),
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
           '#type' => 'textfield',
+          // TODO: Create special class method(s) for default values.
           // '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
           '#default_value' => empty($ntypes[$node_type]['default']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['default']),
           '#states' => $states,
@@ -68,6 +69,7 @@ class FormHookHandler {
           '#title' => t('Expiration date limit'),
           '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
           '#type' => 'textfield',
+          // TODO: Create special class method(s) for default values.
           // '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
           '#default_value' => empty($ntypes[$node_type]['max']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['max']),
           '#states' => $states,
@@ -118,7 +120,11 @@ class FormHookHandler {
     }
   }
 
+  /**
+   * Returns Action Type for particular Node Type.
+   */
   private static function getActionType(&$ntypes, $node_type) {
+    // TODO: Make use of similar function from common config classes.
     if (empty($ntypes[$node_type]['action_type'])) {
       return ActionsHelper::filterForRules(ActionTypeEnum::RULES_EVENT);
     }
@@ -180,7 +186,6 @@ class FormHookHandler {
       $ntype['required'] = FALSE;
     }
     if (user_access('edit node expire')) {
-//    if (_node_expire_get_date_entry_elements()) {
       if (ConfigHandler::getDateEntryElements()) {
         // Date popups.
         // TODO: Edit format description sting.
