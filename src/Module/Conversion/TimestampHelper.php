@@ -42,14 +42,6 @@ class TimestampHelper {
   /**
    * Converts string interval to timestamp.
    */
-  public static function stringIntervalToTimestampOld($strInterval) {
-    $timestamp = strtotime($strInterval, REQUEST_TIME);;
-    return $timestamp;
-  }
-
-  /**
-   * Converts string interval to timestamp.
-   */
   public static function stringIntervalToTimestamp($strInterval) {
     $dt = new \DateTime();
     $dt->setTimestamp(REQUEST_TIME);
@@ -104,6 +96,42 @@ class TimestampHelper {
     return ((string) (int) $timestamp === $timestamp)
     && ($timestamp <= PHP_INT_MAX)
     && ($timestamp >= ~PHP_INT_MAX);
+  }
+
+  /**
+   * Adds string interval to timestamp.
+   */
+  public static function addInterval($interval, $timestamp) {
+    $dt = new \DateTime('@' . $timestamp);
+    $dt->modify($interval);
+    $ts = $dt->getTimestamp();
+    return $ts;
+  }
+
+  /**
+   * Converts string interval to timestamp.
+   */
+  public static function stringIntervalToTimestampOld($strInterval) {
+    $timestamp = strtotime($strInterval, REQUEST_TIME);;
+    return $timestamp;
+  }
+
+  /**
+   * Converts timestamp to string.
+   */
+  public static function timestampToStringOld($format, $timestamp) {
+    $dt = new \DateTime('@' . $timestamp);
+    $str = $dt->format($format);
+    return $str;
+  }
+
+  /**
+   * Converts string to timestamp.
+   */
+  public static function stringToTimestampOld($format, $str) {
+    $dt = \DateTime::createFromFormat('!' . $format, $str);
+    $timestamp = $dt->getTimestamp();
+    return $timestamp;
   }
 
 }
