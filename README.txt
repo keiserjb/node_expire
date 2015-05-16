@@ -9,6 +9,10 @@ All this power is possible due Rules module. On each cron, Node expire scan for
 expired content and let Rules module work with it. You can select several
 actions to perform with these nodes.
 
+Since 7.x-2.x branch it is also possible to configure some actions directly
+without Rules module usage. Just go to to admin/structure/types and configure
+the node type under the Publishing options -> Node expire -> Action to do.
+
 If using Date Popup of Date module, the date field will activate a Date Popup
 widget in order to make the process easier and more fun.
 
@@ -34,7 +38,7 @@ The first thing you should do is give the proper permissions:
 and put a default value. "edit node expire" will allow you to put
 the real date on nodes.
 
-Then you should go to admin/content/types and configure the node type
+Then you should go to admin/structure/types and configure the node type
 that will use expiration feature. Under "Publishing options"
 ("Workflow settings" in Drupal 6), put the default expiration date
 using PHP strtotime format.

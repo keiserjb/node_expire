@@ -15,6 +15,9 @@ use Drupal\node_expire\Module\Node\NodeHelper;
  */
 class ActionsHandler {
 
+  /**
+   * Executes particular action with the node..
+   */
   public static function doAction($action_type, $nid) {
 
     switch ($action_type) {
