@@ -7,9 +7,9 @@
 
 namespace Drupal\node_expire\Module\Utils;
 
+use Drupal\node_expire\Module\CommonExpire\Conversion\TimestampHelper;
+use Drupal\node_expire\Module\CommonExpire\Exception\ExpireException;
 use Drupal\node_expire\Module\Config\ConfigHandler;
-use Drupal\node_expire\Module\Conversion\TimestampHelper;
-use Drupal\node_expire\Module\Exception\NodeExpireException;
 
 /**
  * TimestampUtils class.
@@ -196,7 +196,7 @@ class TimestampUtils {
       $dt = new \DateTime();
       $dt->modify($str);
       if (!$dt) {
-        throw new NodeExpireException(t('Wrong datetime/interval string.'));
+        throw new ExpireException(t('Wrong datetime/interval string.'));
       }
       else {
         return $str;
@@ -216,7 +216,7 @@ class TimestampUtils {
       $dt = new \DateTime();
       $dt->modify($str);
       if (!$dt) {
-        throw new NodeExpireException(t('Wrong datetime/interval string.'));
+        throw new ExpireException(t('Wrong datetime/interval string.'));
       }
     }
     $timestamp = $dt->getTimestamp();

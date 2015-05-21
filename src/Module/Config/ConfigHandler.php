@@ -28,6 +28,7 @@ class ConfigHandler {
     if (!isset($ntypes[$node_type])) {
       return FALSE;
     }
+    // TODO: WARNING | Unused variable $ntype.
     if (!$ntype = $ntypes[$node_type]) {
       return FALSE;
     }

@@ -96,6 +96,7 @@ class NodeHookHandler {
     if (!isset($ntypes[$node->type])) {
       return;
     }
+    // TODO: WARNING | Unused variable $ntype.
     if (!$ntype = $ntypes[$node->type]) {
       return;
     }
@@ -174,6 +175,7 @@ class NodeHookHandler {
         form_set_error('expire_date', t('You must choose an expiration date.'));
       }
     }
+    // TODO: WARNING | Variable $expire is undefined.
     elseif (!$expire = strtotime($node->expire) or $expire <= 0) {
       form_set_error('expire_date', t('You have to specify a valid expiration date.'));
     }

@@ -8,10 +8,9 @@
 namespace Drupal\node_expire\Module\Hook;
 
 
-use Drupal\node_expire\Module\Actions\ActionsHelper;
-use Drupal\node_expire\Module\Actions\ActionTypeEnum;
+use Drupal\node_expire\Module\CommonExpire\Actions\ActionsHelper;
+use Drupal\node_expire\Module\CommonExpire\Actions\ActionTypeEnum;
 use Drupal\node_expire\Module\Config\ConfigHandler;
-use Drupal\node_expire\Module\Utils\CommonUtils;
 use Drupal\node_expire\Module\Utils\TimestampUtils;
 
 
@@ -61,7 +60,6 @@ class FormHookHandler {
           '#description' => t('Default date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.'),
           '#type' => 'textfield',
           // TODO: Create special class method(s) for default values.
-          // '#default_value' => empty($ntypes[$node_type]['default']) ? '' : $ntypes[$node_type]['default'],
           '#default_value' => empty($ntypes[$node_type]['default']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['default']),
           '#states' => $states,
         );
@@ -70,7 +68,6 @@ class FormHookHandler {
           '#description' => t('The max date to consider the node expired.') . ' ' . t('Format: PHP <a href="http://www.php.net/strtotime" target="_blank">strtotime format</a>.') . ' ' . t('Leave it blank if this there is no limit date.'),
           '#type' => 'textfield',
           // TODO: Create special class method(s) for default values.
-          // '#default_value' => empty($ntypes[$node_type]['max']) ? '' : $ntypes[$node_type]['max'],
           '#default_value' => empty($ntypes[$node_type]['max']) ? '' : TimestampUtils::dateStrFromCfgDefault($ntypes[$node_type]['max']),
           '#states' => $states,
         );

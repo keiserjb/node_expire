@@ -2,18 +2,18 @@
 
 /**
  * @file
- * NodeExpireException class.
+ * ExpireException class.
  */
 
-namespace Drupal\node_expire\Module\Exception;
+namespace Drupal\node_expire\Module\CommonExpire\Exception;
 
 /**
- * NodeExpireException class.
+ * ExpireException class.
  */
-class NodeExpireException extends \Exception {
+class ExpireException extends \Exception {
 
   /**
-   * Constructs a NodeExpireException object.
+   * Constructs a ExpireException object.
    */
   public function __construct($message, $code = 0, \Exception $previous = NULL) {
     // Make sure everything is assigned properly.

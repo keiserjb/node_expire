@@ -8,9 +8,9 @@
 namespace Drupal\node_expire\Module\Hook;
 
 
-use Drupal\node_expire\Module\Actions\ActionsHelper;
+use Drupal\node_expire\Module\CommonExpire\Actions\ActionsHelper;
 use Drupal\node_expire\Module\Config\ConfigHandler;
-use Drupal\node_expire\Module\Utils\CommonUtils;
+use Drupal\node_expire\Module\Utils\ModuleUtils;
 use Drupal\node_expire\Module\Utils\TimestampUtils;
 
 /**
@@ -74,7 +74,7 @@ class FormHookHelper {
 
     variable_set('node_expire_ntypes', $ntypes);
 
-    CommonUtils::doVariablesCleanup();
+    ModuleUtils::doVariablesCleanup();
   }
 
 }

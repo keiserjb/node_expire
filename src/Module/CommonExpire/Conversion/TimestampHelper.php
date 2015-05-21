@@ -5,9 +5,9 @@
  * TimestampHelper class.
  */
 
-namespace Drupal\node_expire\Module\Conversion;
+namespace Drupal\node_expire\Module\CommonExpire\Conversion;
 
-use Drupal\node_expire\Module\Exception\NodeExpireException;
+use Drupal\node_expire\Module\CommonExpire\Exception\ExpireException;
 
 /**
  * TimestampHelper class.
@@ -22,7 +22,7 @@ class TimestampHelper {
     $dt->setTimestamp($timestamp);
     $str = $dt->format($format);
     if (!$str) {
-      throw new NodeExpireException(t('Wrong timestamp or format.'));
+      throw new ExpireException(t('Wrong timestamp or format.'));
     }
     return $str;
   }
@@ -33,7 +33,7 @@ class TimestampHelper {
   public static function stringToTimestamp($format, $str) {
     $dt = \DateTime::createFromFormat('!' . $format, $str);
     if (!$dt) {
-      throw new NodeExpireException(t('Wrong datetime string.'));
+      throw new ExpireException(t('Wrong datetime string.'));
     }
     $timestamp = $dt->getTimestamp();
     return $timestamp;
@@ -42,10 +42,10 @@ class TimestampHelper {
   /**
    * Converts string interval to timestamp.
    */
-  public static function stringIntervalToTimestamp($strInterval) {
+  public static function stringIntervalToTimestamp($str_interval) {
     $dt = new \DateTime();
     $dt->setTimestamp(REQUEST_TIME);
-    $dt->modify($strInterval);
+    $dt->modify($str_interval);
     $timestamp = $dt->getTimestamp();
     return $timestamp;
   }
@@ -111,8 +111,8 @@ class TimestampHelper {
   /**
    * Converts string interval to timestamp.
    */
-  public static function stringIntervalToTimestampOld($strInterval) {
-    $timestamp = strtotime($strInterval, REQUEST_TIME);;
+  public static function stringIntervalToTimestampOld($str_interval) {
+    $timestamp = strtotime($str_interval, REQUEST_TIME);;
     return $timestamp;
   }
 

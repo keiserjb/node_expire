@@ -5,14 +5,14 @@
  * NodeHelper class.
  */
 
-namespace Drupal\node_expire\Module\Node;
+namespace Drupal\node_expire\Module\CommonExpire\Node;
 
 /**
  * NodeHelper class.
  */
 class NodeHelper {
 
-  /*
+  /**
    * Publishes node by $nid.
    */
   public static function publishNode($nid) {
@@ -24,7 +24,7 @@ class NodeHelper {
     node_save($node);
   }
 
-  /*
+  /**
    * Unpublishes node by $nid.
    */
   public static function unpublishNode($nid) {
@@ -36,7 +36,7 @@ class NodeHelper {
     node_save($node);
   }
 
-  /*
+  /**
    * Makes node sticky by $nid.
    */
   public static function makeNodeSticky($nid) {
@@ -48,7 +48,7 @@ class NodeHelper {
     node_save($node);
   }
 
-  /*
+  /**
    * Makes node unsticky by $nid.
    */
   public static function makeNodeUnsticky($nid) {
@@ -60,7 +60,7 @@ class NodeHelper {
     node_save($node);
   }
 
-  /*
+  /**
    * Promotes node to front page by $nid.
    */
   public static function promoteNode($nid) {
@@ -72,7 +72,7 @@ class NodeHelper {
     node_save($node);
   }
 
-  /*
+  /**
    * Removes node from front page by $nid.
    */
   public static function unpromoteNode($nid) {

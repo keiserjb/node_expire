@@ -7,8 +7,7 @@
 
 namespace Drupal\node_expire\Module\Hook;
 
-use Drupal\node_expire\Module\Actions\ActionsHandler;
-use Drupal\node_expire\Module\Actions\ActionsHelper;
+use Drupal\node_expire\Module\CommonExpire\Actions\ActionsHandler;
 use Drupal\node_expire\Module\Config\ConfigHandler;
 use Drupal\node_expire\Module\Config\NodeTypesConfigHandler;
 use Drupal\node_expire\Module\Db\DbHandler;
@@ -31,13 +30,13 @@ class CommonHookHandler {
     }
     // $nids = array();
     // Create NodeTypesConfigHandler once for whole cycle.
-    $configHandler = new NodeTypesConfigHandler();
+    $config_handler = new NodeTypesConfigHandler();
     foreach ($result as $record) {
       // Try to handle the record.
       try {
         // $nids[] = $record->nid;
         $node_type = $record->type;
-        $action_type = $configHandler->getActionType($node_type);
+        $action_type = $config_handler->getActionType($node_type);
         $nid = $record->nid;
         DbHandler::setExpired($nid);
         // $node = node_load($record->nid);

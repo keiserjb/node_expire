@@ -2,30 +2,17 @@
 
 /**
  * @file
- * CommonUtils class.
+ * ModuleUtils class.
  */
 
 namespace Drupal\node_expire\Module\Utils;
 
-use Drupal\node_expire\Module\Config\ConfigHandler;
-use Drupal\node_expire\Module\Conversion\TimestampHelper;
+use Drupal\node_expire\Module\CommonExpire\Utils\CommonUtils;
 
 /**
- * CommonUtils class.
+ * ModuleUtils class.
  */
-class CommonUtils {
-
-  /**
-   * Cleans up variables by template.
-   */
-  public static function doVariablesCleanupByTemplate($template) {
-    $result = db_query("
-    SELECT name FROM {variable}
-    WHERE name LIKE '" . $template . "'");
-    foreach ($result as $row) {
-      variable_del($row->name);
-    }
-  }
+class ModuleUtils {
 
   /**
    * Cleans up redundant plain variables.
@@ -35,7 +22,7 @@ class CommonUtils {
     // TODO: Add some common name like node_expire_type_cfg_
     // for easy cleanup.
     // Delete node type related variables.
-    self::doVariablesCleanupByTemplate('node_expire_type_cfg_%');
+    CommonUtils::doVariablesCleanupByTemplate('node_expire_type_cfg_%');
   }
 
   /**

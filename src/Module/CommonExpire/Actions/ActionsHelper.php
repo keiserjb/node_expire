@@ -5,7 +5,7 @@
  * ActionsHelper class.
  */
 
-namespace Drupal\node_expire\Module\Actions;
+namespace Drupal\node_expire\Module\CommonExpire\Actions;
 
 /**
  * ActionsHelper class.

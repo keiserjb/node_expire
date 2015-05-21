@@ -5,10 +5,10 @@
  * ActionsHandler class.
  */
 
-namespace Drupal\node_expire\Module\Actions;
+namespace Drupal\node_expire\Module\CommonExpire\Actions;
 
-use Drupal\node_expire\Module\Exception\NodeExpireException;
-use Drupal\node_expire\Module\Node\NodeHelper;
+use Drupal\node_expire\Module\CommonExpire\Exception\ExpireException;
+use Drupal\node_expire\Module\CommonExpire\Node\NodeHelper;
 
 /**
  * ActionsHandler class.
@@ -31,7 +31,7 @@ class ActionsHandler {
           rules_invoke_event('node_expired', $node);
         }
         else {
-          throw new NodeExpireException(t('Module Rules is not installed.'));
+          throw new ExpireException(t('Module Rules is not installed.'));
         }
         break;
 
