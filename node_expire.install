@@ -78,7 +78,7 @@ function node_expire_uninstall() {
  * Implements hook_update_N().
  *
  * Include the max date allowed values. Only new nodes
- * (or edited ones) will be affected
+ * (or edited ones) will be affected.
  */
 function node_expire_update_6200() {
   if ($ntypes = variable_get('node_expire_ntypes', array())) {

@@ -144,14 +144,12 @@ class NodeHookHandler {
   private static function doNodePrepare(&$ntype, $node) {
     // To prevent default value 1969-12-31 check also $ntypes['default'].
     if (!isset($node->expire) && $ntype['default']) {
-      // $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
       $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
         FALSE);
     }
     // This gives a way to users without edit exipration permission
     // to update nodes with default expiration.
     if (isset($node->expire) && !user_access('edit node expire')) {
-      // $node->expire = format_date(strtotime($ntype['default']), 'custom', ConfigHandler::getDateFormat());
       $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
         FALSE);
     }

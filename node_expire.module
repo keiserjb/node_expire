@@ -32,7 +32,7 @@ function node_expire_menu() {
 /**
  * Implements hook_form_alter().
  *
- * Adds expiration options to the node entry forms
+ * Adds expiration options to the node entry forms.
  */
 function node_expire_form_alter(&$form, &$form_state, $form_id) {
   FormHookHandler::hookFormAlter($form, $form_state, $form_id);
@@ -41,7 +41,7 @@ function node_expire_form_alter(&$form, &$form_state, $form_id) {
 /**
  * Implements hook_form_node_type_form_alter().
  *
- * Enable/Disable expiration feature on node types
+ * Enable/Disable expiration feature on node types.
  */
 function node_expire_form_node_type_form_alter(&$form, &$form_state) {
   FormHookHandler::hookFormNodeTypeFormAlter($form, $form_state);

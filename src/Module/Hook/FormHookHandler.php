@@ -22,7 +22,7 @@ class FormHookHandler {
   /**
    * Implements hook_form_node_type_form_alter().
    *
-   * Enable/Disable expiration feature on node types
+   * Enable/Disable expiration feature on node types.
    */
   public static function hookFormNodeTypeFormAlter(&$form, &$form_state) {
     if (user_access('administer node expire')) {
@@ -133,7 +133,7 @@ class FormHookHandler {
   /**
    * Implements hook_form_alter().
    *
-   * Adds expiration options to the node entry forms
+   * Adds expiration options to the node entry forms.
    */
   public static function hookFormAlter(&$form, &$form_state, $form_id) {
     if ((isset($form['type'])) &&
@@ -149,7 +149,7 @@ class FormHookHandler {
   /**
    * Implements hook_form_alter().
    *
-   * Adds expiration options to the node entry forms
+   * Adds expiration options to the node entry forms.
    */
   private static function doFormAlter(&$ntype, &$form, &$form_state, $form_id) {
     // Check if the Node expire feature is enabled for the node type.
