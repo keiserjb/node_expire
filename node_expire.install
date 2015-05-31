@@ -6,17 +6,6 @@
  */
 
 /**
- * Implements hook_install().
- */
-/*
-function node_expire_install() {
-  // TODO The drupal_(un)install_schema
-  // functions are called automatically in D7.
-  // drupal_install_schema('node_expire')
-}
-*/
-
-/**
  * Implements hook_schema().
  */
 function node_expire_schema() {
@@ -72,6 +61,7 @@ function node_expire_uninstall() {
   variable_del('node_expire_handle_content_expiry');
   variable_del('node_expire_date_entry_elements');
   variable_del('node_expire_past_date_allowed');
+  variable_del('node_expire_date_format');
 
   // Delete node type related variables.
   $types = node_type_get_types();
@@ -88,7 +78,7 @@ function node_expire_uninstall() {
  * Implements hook_update_N().
  *
  * Include the max date allowed values. Only new nodes
- * (or edited ones) will be affected
+ * (or edited ones) will be affected.
  */
 function node_expire_update_6200() {
   if ($ntypes = variable_get('node_expire_ntypes', array())) {

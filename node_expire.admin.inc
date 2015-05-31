@@ -5,7 +5,7 @@
  * Administration page callbacks for the node_expire module.
  */
 
-use Drupal\node_expire\Hook\AdminHookHandler;
+use Drupal\node_expire\Module\Hook\AdminHookHandler;
 
 /**
  * Administrative settings.

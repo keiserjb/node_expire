@@ -5,7 +5,7 @@
  * ViewsHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
 /**
  * ViewsHookHandler class.

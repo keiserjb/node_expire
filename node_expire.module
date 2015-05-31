@@ -5,15 +5,12 @@
  * Set a timer into your content, allowing you to perform customized actions.
  */
 
-use Drupal\node_expire\Hook\CommonHookHandler;
-use Drupal\node_expire\Hook\FormHookHandler;
-use Drupal\node_expire\Hook\FormHookHelper;
-use Drupal\node_expire\Hook\NodeHookHandler;
-use Drupal\node_expire\Hook\ViewsHookHandler;
+use Drupal\node_expire\Module\Hook\CommonHookHandler;
+use Drupal\node_expire\Module\Hook\FormHookHandler;
+use Drupal\node_expire\Module\Hook\FormHookHelper;
+use Drupal\node_expire\Module\Hook\NodeHookHandler;
+use Drupal\node_expire\Module\Hook\ViewsHookHandler;
 
-define('NODE_EXPIRE_FORMAT', 'Y-m-d');
-// define('NODE_EXPIRE_FORMAT_JS', 'yy-mm-dd');
-// define('NODE_EXPIRE_COMMON_DEFAULT_DATE', '2038-01-01');
 // Will be placed to the "expire" field corresponding empty
 // ("never expire") strings. 2145934800 is 2038-01-01.
 define('NODE_EXPIRE_NO_EXPIRE', 2145934800);
@@ -35,7 +32,7 @@ function node_expire_menu() {
 /**
  * Implements hook_form_alter().
  *
- * Adds expiration options to the node entry forms
+ * Adds expiration options to the node entry forms.
  */
 function node_expire_form_alter(&$form, &$form_state, $form_id) {
   FormHookHandler::hookFormAlter($form, $form_state, $form_id);
@@ -44,7 +41,7 @@ function node_expire_form_alter(&$form, &$form_state, $form_id) {
 /**
  * Implements hook_form_node_type_form_alter().
  *
- * Enable/Disable expiration feature on node types
+ * Enable/Disable expiration feature on node types.
  */
 function node_expire_form_node_type_form_alter(&$form, &$form_state) {
   FormHookHandler::hookFormNodeTypeFormAlter($form, $form_state);
@@ -107,8 +104,7 @@ function node_expire_views_api() {
 }
 
 // Below are referenced functions
-// for hook node_expire_form_node_type_form_alter
-
+// for hook node_expire_form_node_type_form_alter.
 /**
  * Implements hook_form_alter().
  */

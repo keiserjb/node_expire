@@ -5,11 +5,11 @@
  * NodeHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
-use Drupal\node_expire\Config\ConfigHandler;
-use Drupal\node_expire\Db\DbHandler;
-use Drupal\node_expire\Expire\Utils;
+use Drupal\node_expire\Module\Config\ConfigHandler;
+use Drupal\node_expire\Module\Db\DbHandler;
+use Drupal\node_expire\Module\Utils\TimestampUtils;
 
 /**
  * NodeHookHandler class.
@@ -96,6 +96,7 @@ class NodeHookHandler {
     if (!isset($ntypes[$node->type])) {
       return;
     }
+    // TODO: WARNING | Unused variable $ntype.
     if (!$ntype = $ntypes[$node->type]) {
       return;
     }
@@ -129,7 +130,7 @@ class NodeHookHandler {
         }
         else {
           $ntype = isset($ntypes[$record->type]) ? $ntypes[$record->type] : NULL;
-          $nodes[$record->nid]->expire = Utils::dateDbToStr($record->expire, $ntype);
+          $nodes[$record->nid]->expire = TimestampUtils::dateDbToStr($record->expire, $ntype);
         }
         $nodes[$record->nid]->expired = $record->expired;
         $nodes[$record->nid]->lastnotify = $record->lastnotify;
@@ -143,20 +144,22 @@ class NodeHookHandler {
   private static function doNodePrepare(&$ntype, $node) {
     // To prevent default value 1969-12-31 check also $ntypes['default'].
     if (!isset($node->expire) && $ntype['default']) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', NODE_EXPIRE_FORMAT);
+      $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
+        FALSE);
     }
     // This gives a way to users without edit exipration permission
     // to update nodes with default expiration.
     if (isset($node->expire) && !user_access('edit node expire')) {
-      $node->expire = format_date(strtotime($ntype['default']), 'custom', NODE_EXPIRE_FORMAT);
+      $node->expire = TimestampUtils::dateStrFromCfgDefault($ntype['default'],
+        FALSE);
     }
   }
 
   /**
    * Implements hook_node_validate().
    */
-  // function _node_expire_node_validate(&$ntype, $node) {
   private static function doNodeValidate(&$ntype, $node) {
+
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry != 0) {
       if (!isset($ntype['enabled']) || !$ntype['enabled']) {
@@ -170,6 +173,7 @@ class NodeHookHandler {
         form_set_error('expire_date', t('You must choose an expiration date.'));
       }
     }
+    // TODO: WARNING | Variable $expire is undefined.
     elseif (!$expire = strtotime($node->expire) or $expire <= 0) {
       form_set_error('expire_date', t('You have to specify a valid expiration date.'));
     }
@@ -179,7 +183,7 @@ class NodeHookHandler {
     elseif (!empty($ntype['max']) and $expire > strtotime($ntype['max'], $node->created)) {
       form_set_error('expire_date', t('It must expire before %date.',
         array(
-          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', NODE_EXPIRE_FORMAT),
+          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', ConfigHandler::getDateFormat()),
         )));
     }
   }
@@ -187,7 +191,6 @@ class NodeHookHandler {
   /**
    * Implements hook_node_update() and hook_node_insert().
    */
-  // function _node_expire_node_update_insert(&$ntype, $node) {
   private static function doNodeUpdateInsert(&$ntype, $node) {
     $handle_content_expiry = ConfigHandler::getHandleContentExpiry();
     if ($handle_content_expiry == 0) {
@@ -217,12 +220,12 @@ class NodeHookHandler {
       // For compatibility with Node Clone module.
       // Set default $node->expire value if it is not set.
       if (!isset($node->expire)) {
-        //_node_expire_node_prepare($ntype, $node);
+        // _node_expire_node_prepare($ntype, $node);
         self::doNodePrepare($ntype, $node);
       }
 
       // Expire.
-      $date_expire = Utils::dateStrToDb($node->expire, $ntype);
+      $date_expire = TimestampUtils::dateStrToDb($node->expire, $ntype);
       $node_expire->expire = $date_expire;
 
       // Lastnotify.
@@ -251,7 +254,7 @@ class NodeHookHandler {
         $node_expire->expired = $node->original->expired;
         // Also get other Node expire values.
         // Expire.
-        $date_expire = Utils::dateStrToDb($node->original->expire, $ntype);
+        $date_expire = TimestampUtils::dateStrToDb($node->original->expire, $ntype);
         $node_expire->expire = $date_expire;
         // Lastnotify.
         if (isset($node->original->lastnotify)) {

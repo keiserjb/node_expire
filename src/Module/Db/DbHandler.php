@@ -5,7 +5,7 @@
  * DbHandler class.
  */
 
-namespace Drupal\node_expire\Db;
+namespace Drupal\node_expire\Module\Db;
 
 /**
  * DbHandler class.
@@ -79,7 +79,7 @@ class DbHandler {
    * Returns expired node_expire records.
    */
   public static function selectExpired() {
-    $result = db_query('SELECT n.nid FROM {node} n
+    $result = db_query('SELECT n.nid, n.type FROM {node} n
       JOIN {node_expire} ne ON n.nid = ne.nid
       WHERE ne.expire <= :ne_expire',
       array(':ne_expire' => REQUEST_TIME));
@@ -91,7 +91,7 @@ class DbHandler {
    * Returns expired node_expire records where expired flag is not set.
    */
   public static function selectExpiredNonFlagged() {
-    $result = db_query('SELECT n.nid FROM {node} n
+    $result = db_query('SELECT n.nid, n.type FROM {node} n
       JOIN {node_expire} ne ON n.nid = ne.nid
       WHERE ne.expire <= :ne_expire AND ne.expired = 0',
       array(':ne_expire' => REQUEST_TIME));

@@ -3,7 +3,8 @@ description     = Set a timer into your content, allowing you to perform customi
 core = 7.x
 package         = Workflow
 configure = admin/config/workflow/node_expire/settings
-dependencies[]  = rules
+php = 5.3
+; dependencies[]  = rules
 dependencies[] = xautoload (>= 7.x-5.0)
 
 ; Tests.

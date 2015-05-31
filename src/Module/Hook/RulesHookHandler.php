@@ -5,7 +5,7 @@
  * RulesHookHandler class.
  */
 
-namespace Drupal\node_expire\Hook;
+namespace Drupal\node_expire\Module\Hook;
 
 /**
  * RulesHookHandler class.

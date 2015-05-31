@@ -5,7 +5,7 @@
  * Views module integration.
  */
 
-use Drupal\node_expire\Hook\ViewsHookHandler;
+use Drupal\node_expire\Module\Hook\ViewsHookHandler;
 
 /**
  * Implements hook_views_data().

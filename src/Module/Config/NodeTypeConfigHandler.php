@@ -5,7 +5,7 @@
  * NodeTypeConfigHandler class.
  */
 
-namespace Drupal\node_expire\Config;
+namespace Drupal\node_expire\Module\Config;
 
 
 /**
@@ -13,7 +13,7 @@ namespace Drupal\node_expire\Config;
  *
  * Defines config handler for particular node type.
  */
-class NodeTypeConfigHandler  {
+class NodeTypeConfigHandler {
 
   /**
    * Node type.
