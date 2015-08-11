@@ -180,10 +180,10 @@ class NodeHookHandler {
     elseif (variable_get('node_expire_past_date_allowed', 0) == 0 && $expire <= REQUEST_TIME) {
       form_set_error('expire_date', t("You can't expire a node in the past!"));
     }
-    elseif (!empty($ntype['max']) and $expire > strtotime($ntype['max'], $node->created)) {
+    elseif (!empty($ntype['max']) and $expire > strtotime($ntype['max'])) {
       form_set_error('expire_date', t('It must expire before %date.',
         array(
-          '%date' => format_date(strtotime($ntype['max'], $node->created), 'custom', ConfigHandler::getDateFormat()),
+          '%date' => format_date(strtotime($ntype['max']), 'custom', ConfigHandler::getDateFormat()),
         )));
     }
   }
