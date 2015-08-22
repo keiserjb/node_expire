@@ -68,7 +68,7 @@ class ConfigHandler {
   }
 
   /**
-   * Returns PastDateAllowed configuration value.
+   * Returns DateFormat configuration value.
    */
   public static function getDateFormat() {
     $val = variable_get('node_expire_date_format', 'Y-m-d');
