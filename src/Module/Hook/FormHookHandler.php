@@ -122,7 +122,7 @@ class FormHookHandler {
    */
   private static function getActionType(&$ntypes, $node_type) {
     // TODO: Make use of similar function from common config classes.
-    if (empty($ntypes[$node_type]['action_type'])) {
+    if (!isset($ntypes[$node_type]['action_type'])) {
       return ActionsHelper::filterForRules(ActionTypeEnum::RULES_EVENT);
     }
     else {
