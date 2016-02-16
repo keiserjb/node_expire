@@ -109,6 +109,16 @@ class TimestampHelper {
   }
 
   /**
+   * Subtarcts string interval to timestamp.
+   */
+  public static function subtractInterval($interval, $timestamp) {
+    $dt = new \DateTime('@' . $timestamp);
+    $dt->sub(\DateInterval::createFromDateString($interval));
+    $ts = $dt->getTimestamp();
+    return $ts;
+  }
+
+  /**
    * Converts string interval to timestamp.
    */
   public static function stringIntervalToTimestampOld($str_interval) {
