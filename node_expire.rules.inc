@@ -5,6 +5,8 @@
  * Rules module integration.
  */
 
+require_once __DIR__ . '/node_expire.autoload.inc';
+
 use Drupal\node_expire\Module\Hook\RulesHookHandler;
 
 /**
@@ -78,12 +80,18 @@ function node_expire_rules_expired_check_lastnotify_is_set($node) {
  *   that should unset the expired flag.
  */
 function node_expire_unset_expired($node) {
-  $wrapper = entity_metadata_wrapper('node', $node);
-  $value = $wrapper->value();
-  $value->expired = 0;
-  $value->lastnotify = 0;
-  $wrapper->set($value);
-  $wrapper->save();
+  $nid = _node_expire_extract_nid($node);
+  if (!$nid) {
+    return;
+  }
+
+  db_update('node_expire')
+    ->fields(array(
+      'expired' => 0,
+      'lastnotify' => 0,
+    ))
+    ->condition('nid', $nid)
+    ->execute();
 }
 
 /**
@@ -94,9 +102,36 @@ function node_expire_unset_expired($node) {
  *   that should update lastnotify.
  */
 function node_expire_update_lastnotify($node) {
-  $wrapper = entity_metadata_wrapper('node', $node);
-  $value = $wrapper->value();
-  $value->lastnotify = REQUEST_TIME;
-  $wrapper->set($value);
-  $wrapper->save();
+  $nid = _node_expire_extract_nid($node);
+  if (!$nid) {
+    return;
+  }
+
+  db_update('node_expire')
+    ->fields(array(
+      'lastnotify' => REQUEST_TIME,
+    ))
+    ->condition('nid', $nid)
+    ->execute();
+}
+
+/**
+ * Extracts a nid from supported Rules node values.
+ *
+ * @param mixed $node
+ *   A node object or nid.
+ *
+ * @return int
+ *   The node ID, or 0 when unavailable.
+ */
+function _node_expire_extract_nid($node) {
+  if (is_numeric($node)) {
+    return (int) $node;
+  }
+
+  if (is_object($node) && !empty($node->nid)) {
+    return (int) $node->nid;
+  }
+
+  return 0;
 }

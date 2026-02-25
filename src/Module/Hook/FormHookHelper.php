@@ -69,8 +69,10 @@ class FormHookHelper {
       = TimestampUtils::dateStrToCfgDefault($form_state['values']['node_expire_type_cfg_max']);
     $ntypes[$form_state['values']['type']]['required']
       = $form_state['values']['node_expire_type_cfg_required'];
-    $ntypes[$form_state['values']['type']]['action_type']
-      = ActionsHelper::filterForRules($form_state['values']['node_expire_type_cfg_action_type']);
+    if (isset($form_state['values']['node_expire_type_cfg_action_type'])) {
+      $ntypes[$form_state['values']['type']]['action_type']
+        = ActionsHelper::filterForRules($form_state['values']['node_expire_type_cfg_action_type']);
+    }
 
     variable_set('node_expire_ntypes', $ntypes);
 

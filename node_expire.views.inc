@@ -5,6 +5,8 @@
  * Views module integration.
  */
 
+require_once __DIR__ . '/node_expire.autoload.inc';
+
 use Drupal\node_expire\Module\Hook\ViewsHookHandler;
 
 /**

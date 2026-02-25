@@ -16,9 +16,11 @@ class CommonUtils {
    * Cleans up variables by template.
    */
   public static function doVariablesCleanupByTemplate($template) {
-    $result = db_query("
-    SELECT name FROM {variable}
-    WHERE name LIKE '" . $template . "'");
+    $result = db_query(
+      "SELECT name FROM {variable}
+      WHERE name LIKE :template",
+      array(':template' => $template)
+    );
     foreach ($result as $row) {
       variable_del($row->name);
     }

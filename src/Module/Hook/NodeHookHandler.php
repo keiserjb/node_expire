@@ -115,7 +115,7 @@ class NodeHookHandler {
     // If node_expires are not enabled, do nothing.
     foreach ($nodes as $node) {
       // Store whether node_expires are enabled for this node.
-      if ((isset($ntypes[$node->type])) and ($ntypes = $ntypes[$node->type])) {
+      if (isset($ntypes[$node->type]) && $ntypes[$node->type]) {
         $node_expire_enabled[] = $node->nid;
       }
     }
@@ -172,9 +172,11 @@ class NodeHookHandler {
       if (!empty($ntype['required']) && $ntype['default']) {
         form_set_error('expire_date', t('You must choose an expiration date.'));
       }
+      return;
     }
-    // TODO: WARNING | Variable $expire is undefined.
-    elseif (!$expire = strtotime($node->expire) or $expire <= 0) {
+
+    $expire = strtotime($node->expire);
+    if (!$expire || $expire <= 0) {
       form_set_error('expire_date', t('You have to specify a valid expiration date.'));
     }
     elseif (variable_get('node_expire_past_date_allowed', 0) == 0 && $expire <= REQUEST_TIME) {

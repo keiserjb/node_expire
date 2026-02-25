@@ -5,6 +5,8 @@
  * Administration page callbacks for the node_expire module.
  */
 
+require_once __DIR__ . '/node_expire.autoload.inc';
+
 use Drupal\node_expire\Module\Hook\AdminHookHandler;
 
 /**

@@ -231,7 +231,7 @@ class FormHookHandler {
       $form['options1']['expire'] = &$expire_field;
     }
     // If the form doesn't have the publishing options we'll create our own.
-    elseif (!$form['options']['#access']) {
+    elseif (empty($form['options']) || empty($form['options']['#access'])) {
       $form['options1'] = array(
         '#type' => 'fieldset',
         '#title' => t('Publishing options'),

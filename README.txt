@@ -1,6 +1,15 @@
 NODE EXPIRE
 ===========
 
+BACKDROP PORT
+=============
+
+This module in this repository is a Backdrop CMS port of the Drupal 7 version.
+
+For port scope, implementation details, and validation checklist, see:
+BACKDROP_PORT.md
+
+
 This module allows you to set a "timer" into content nodes. When it reaches
 zero, you can perform any type of action with the node, such as unpublishing
 it or sending an email to the author.
